@@ -2,32 +2,16 @@
   "name": "dsh-profile-better-deepseek-harness-codex",
   "private": true,
   "dependencies": {
-    "dsh-cost-meter": "1.9.94",
-    "dsh-context": "0.87.2",
-    "dshmarket": "1.85.0",
-    "dsh-rea": "github:Fanqi89/dsh-rea#f0af7f9bec0d27880b678e116f00889a73c4d4",
-    "dsh-deepseek-stack": "github:yukitakasama/dsh-deepseek-stack#ed2fb187e6c8eea1b74bba754c1b229d17c176ac",
-    "dsh-live-compact": "1.1.14",
-    "dsh-computer-use-ljl454": "1.50.1",
-    "dsh-bili-whale": "github:Alterssss/dsh-bili-whale#10af44cd4b8249de064e4b662aa2b8e73fb0c58e",
-    "dsh-ptc-python-win": "github:yukitakasama/dsh-ptc-python-win#89847ecd72a9d9e4326332af67e2b87d2dba565c",
-    "dsh-flash-presets": "github:LarryE135/dsh-flash-presets#40052db3d1561a030868a0b76a5141fb6e445dc5"
+    "dshmarket": "1.88.1",
+    "dsh-billion-context": "github:zrtzrt/dsh-billion-context-native#0aeb85072b3c06594969eefc69ea5050b38e7e50"
   },
   "dsh": {
     "profile": {
       "bundles": [
         "@deepseek-ai/dsh-base",
         "@deepseek-ai/dsh-web-app",
-        "dsh-cost-meter",
-        "dsh-context",
         "dshmarket",
-        "dsh-rea",
-        "dsh-deepseek-stack",
-        "dsh-live-compact",
-        "dsh-computer-use-ljl454",
-        "dsh-bili-whale",
-        "dsh-ptc-python-win",
-        "dsh-flash-presets"
+        "dsh-billion-context"
       ]
     }
   }

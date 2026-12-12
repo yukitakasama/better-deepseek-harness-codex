@@ -3,14 +3,22 @@
 简体中文 | English
 
 A DeepSeek Harness modpack for **Coding users**, aligned with the style and features of Codex.
-Built on **DSH 0.2.2-rc.5** (current stable release v3.2.0; previous release v3.2.0-pre.6).
+Built on **DSH 0.2.2-rc.5**, prerelease version **3.2.1-pre-1**.
 
 > Modpack identifier: `better-deepseek-harness-codex` (repo name / `.dspack` prefix / profile name).
 > Community modpack — not an official DeepSeek product.
 
-## v3.2.0 stable release
+## 3.2.1-pre-1
 
-- **Host**: DSH 0.2.2-rc.5. This release mounts 10 plugins.
+- **Host**: DSH 0.2.2-rc.5.
+- This version installs exactly two optional plugins, in fixed order: `dshmarket`, then `dsh-billion-context`; official `dsh-base` and `dsh-web-app` remain only as DSH core runtime bundles.
+- Apart from those official core bundles, no other plugin appears in dependencies, bundles, install scripts, or packed content; `node docs/compat-check.cjs` rejects extras and reordered declarations.
+- `dsh-billion-context` is pinned to Git commit `0aeb85072b3c06594969eefc69ea5050b38e7e50`; its source package is named `dsh-billion-context-native`, while this pack deliberately uses the required dependency and bundle name `dsh-billion-context`.
+- Runtime validation uses DSH 0.2.2-rc.5 and passes `dsh --dump-config` with a clean exit.
+
+## Historical release notes
+
+- **Host**: DSH 0.2.2-rc.5. The prior release mounted 10 plugins.
 - Updates published npm plugin versions and GitHub source pins, and adds `dsh-ptc-python-win` and `dsh-flash-presets`.
 - DSH compatibility is unverified for `dsh-ptc-python-win` and `dsh-bili-whale`; neither declares a DSH compatibility range.
 - Release tag: `v3.2.0`, stable and marked GitHub Latest.
@@ -18,20 +26,14 @@ Built on **DSH 0.2.2-rc.5** (current stable release v3.2.0; previous release v3.
 - **Install into a fresh profile**; do not overwrite a v2.x profile in place — the plugin sets only half overlap.
 - Per-plugin evidence (peer matrix / `dshReleases` / `engines.dsh` / README / release notes) is in `docs/release-notes-v3.0.1.md` and `docs/release-notes-v3.0.0.md`.
 
-## What's Inside (10 plugins)
+## Plugins In This Version (2 only)
 
 One command for the core of a Codex-style coding workbench:
 
-- **Cost & balance** — per-session/daily cost, model prices, coding-plan quota, balance (`dsh-cost-meter` 1.9.94)
-- **Context dashboard** — dsh-context visualization (0.87.2)
-- **Plugin marketplace** — browse, search, and install community plugins inside DSH with dshmarket (1.85.0)
-- **Reverse-engineering bridge** — dsh-rea connects REA MCP for native binaries, APKs, .NET, JS/Electron, and other analysis targets (v1.6.1; commit `f0af7f9`)
-- **DeepSeek workflow skills** — `dsh-deepseek-stack` exposes all 29 upstream planning, verification, review, multi-agent, and shipping skills through the official DSH skill registry (fix commit `ed2fb18`)
-- **Live compaction** — `dsh-live-compact` 1.1.14
-- **Computer use** — `dsh-computer-use-ljl454` 1.50.1
-- **Bilibili memory and interaction** — `dsh-bili-whale` 1.0.2 (commit `10af44c`; DSH compatibility unverified)
-- **Python PTC** — `dsh-ptc-python-win` 0.1.0 (commit `89847ec`; DSH compatibility unverified)
-- **Flash presets** — `dsh-flash-presets` 0.3.4 (commit `40052db`)
+- **Plugin marketplace** — browse and search community plugins inside DSH with `dshmarket@1.88.1`.
+- **Context compression** — native in-process context compression with `dsh-billion-context`; it installs no external proxy or other plugin.
+
+`dshmarket` allows a user to install community plugins at runtime. That does not change the pack itself: this pack declares and installs only the two optional plugins above.
 
 ### Removed for compatibility (historical record, not removed in this branch)
 

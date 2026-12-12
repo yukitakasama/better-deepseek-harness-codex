@@ -16,6 +16,7 @@ const officialBundles = new Set([
   "@deepseek-ai/dsh-web-app"
 ]);
 const bundleSet = new Set(manifest.bundles || []);
+const expectedPlugins = ["dshmarket", "dsh-billion-context"];
 
 if (!HOST) {
   throw new Error("manifest does not declare dshVersion or dshVersions[0]");
@@ -85,52 +86,25 @@ function satisfies(version, range) {
 }
 
 const COMPATIBILITY = {
-  "dsh-cost-meter": { engines: ">=0.2.0-rc.1 <0.3.0-0" },
-  "@linxin666/dsh-client-ui-git-graph": {
-    peers: { "@deepseek-ai/dsh": ">=0.2.1-rc.3" }
-  },
-  "@michengai/dsh-btw": { engines: ">=0.2.0-rc.1 <0.3.0-0" },
-  "@michengai/dsh-simplify": { engines: ">=0.2.0-rc.1 <0.3.0-0" },
-  "@michengai/dsh-code-review": { engines: ">=0.2.0-rc.1 <0.3.0-0" },
-  "@michengai/dsh-codex-ui": { engines: ">=0.2.0-rc.1 <0.3.0-0" },
-  "dsh-context": {
-    engines: ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1"
-  },
   "dshmarket": {
     peers: {
       "@deepseek-ai/dsh-settings": "^0.1.0-rc.7 || ^0.1.1-rc.2 || ^0.1.2-alpha.2 || ^0.2.0-rc.1 || ^0.2.1-alpha.3 || ^0.2.1-rc.1 || ^0.2.2-rc.1"
     }
   },
-  "dsh-rea": { engines: ">=0.2.1-rc.2" },
-  "dsh-deepseek-stack": { engines: ">=0.2.2-rc.1 <0.3.0-0" },
-  "dsh-chief": { engines: ">=0.2.2-rc.2" },
-  "dsh-live-compact": { engines: ">=0.2.0-rc.2 <0.3.0" },
-  "dsh-drawai": {
-    peers: {
-      "@deepseek-ai/dsh-tools": ">=0.1.0-rc.1 <0.1.0 || >=0.1.5-rc.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0"
-    }
-  },
-  "dsh-computer-use-ljl454": {
-    engines: ">=0.2.1-rc.2 <0.3.0",
-    peers: {
-      "@deepseek-ai/dsh-scope": ">=0.2.1-rc.2 <0.3.0",
-      "@deepseek-ai/dsh-tools": ">=0.2.1-rc.2 <0.3.0"
-    }
-  },
-  "@hxhxh/dsh-tray-restart": { note: "no DSH engine or peer declaration; Windows desktop package" },
-  "@dsh-packforge/dsh-pack-plugin": { note: "no DSH engine or peer declaration; compatibility unverified" },
-  "dsh-bili-whale": { note: "no DSH engine or peer declaration; Node-only engine declaration" },
-  "dsh-ptc-python-win": { note: "no DSH engine or peer declaration; compatibility unverified" },
-  "dsh-flash-presets": { engines: ">=0.2.1-rc.5 <0.2.3-0" },
-  "@furongjun1999/dsh-memory": {
-    verifiedHosts: ["0.2.2-rc.3"],
-    note: "upstream README reports verification on DSH 0.2.2-rc.3; rc.5 is not explicitly verified"
-  },
+  "dsh-billion-context": {
+    note: "Git-pinned native implementation; runtime-tested with DSH 0.2.2-rc.5"
+  }
 };
 
 const mountedNames = Object.keys(dependencies);
 const mountedBundles = [...bundleSet].filter((name) => !officialBundles.has(name));
 let failures = 0;
+const customBundles = (manifest.bundles || []).filter((name) => !officialBundles.has(name));
+if (JSON.stringify(customBundles) !== JSON.stringify(expectedPlugins) ||
+    JSON.stringify(Object.keys(dependencies)) !== JSON.stringify(expectedPlugins)) {
+  failures++;
+  console.error("\n!! this profile must contain exactly dshmarket, dsh-billion-context in that order");
+}
 const missingDependencies = mountedBundles.filter((name) => !dependencies[name]);
 const extraDependencies = mountedNames.filter((name) => !bundleSet.has(name));
 if (missingDependencies.length || extraDependencies.length) {

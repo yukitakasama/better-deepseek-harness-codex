@@ -1,10 +1,13 @@
-# better-deepseek-harness-codex profile patch
-#
-# The incompatible or unverified plugins from v3.0.0 were removed from the
-# package entirely. Their old patch rows are intentionally gone as well, so a
-# patch cannot reintroduce a module that is no longer installed.
-#
-# Keep the official PowerShell sandbox quiet on non-Windows hosts.
-- id: pwsh-sandbox
-  name: "@deepseek-ai/dsh-pwsh-sandbox"
-  disabled: !!js process.platform !== 'win32'
+# Disable the source package's internal entry and expose the required public
+# bundle id through the dependency alias dsh-billion-context.
+- id: billion-context-native
+  disabled: true
+- insert:
+    - id: dsh-billion-context
+      name: dsh-billion-context
+      config:
+        enabled: true
+        nudgeGrowthTokens: 40000
+        emergencyThresholdRatio: 0.85
+        preserveRecentMessages: 3
+        minCompressTokens: 1000
