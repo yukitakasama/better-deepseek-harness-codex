@@ -1,0 +1,32 @@
+{
+  "name": "dsh-profile-better-deepseek-harness-codex",
+  "private": true,
+  "dependencies": {
+    "dshmarket": "1.88.1",
+    "dsh-mobile-plugin": "0.5.183",
+    "dsh-better-sidebar": "0.34.0",
+    "billion-context": "0.1.219",
+    "dsh-windows-mcp": "0.2.22",
+    "dsh-whale-widget": "0.4.2",
+    "dsh-context": "0.94.1",
+    "dsh-blender-plugin": "3.1.0-alpha.1",
+    "@nanmicoder/dsh-agent-teams": "0.1.33"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "dshmarket",
+        "dsh-mobile-plugin",
+        "dsh-better-sidebar",
+        "billion-context",
+        "dsh-windows-mcp",
+        "dsh-whale-widget",
+        "dsh-context",
+        "dsh-blender-plugin",
+        "@nanmicoder/dsh-agent-teams"
+      ]
+    }
+  }
+}

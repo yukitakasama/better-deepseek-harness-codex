@@ -50,6 +50,21 @@ dsh --profile better-deepseek-harness-codex
 
 > 本版不包含 WorkBuddy 模型接入。需要该功能时，请单独使用与 DSH 0.2.1-rc.2 匹配的旧版插件。
 
+## 在线版（非离线）
+
+除本页描述的离线包外，仓库还提供**在线版**源文件（[`online/`](online/README.md)）：`.dspack` 遵循
+PackForge 现行规范（manifest v5 / `.dspack` v3），包体约 3 KB，只记录 9 个插件的精确版本与来源，
+导入时由启动器从 npm registry 自动下载。
+
+```bash
+python3 scripts/build-dspack-online.py . dist
+# dist/better-deepseek-harness-codex-3.2.1-online.dspack
+```
+
+- 与离线版插件版本完全一致；不内嵌 `vendor/`，不访问 GitHub。
+- 导入需要联网；国内可用 npmmirror（`https://registry.npmmirror.com`）。
+- 详情与来源表见 [`online/README.md`](online/README.md)。
+
 ## v3.2.0-pre.2 变更说明
 
 - **基座升级**：DSH `0.2.2-rc.1` → `0.2.2-rc.5`。
