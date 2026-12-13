@@ -8,9 +8,10 @@
 
 - 容器格式升级为 `.dspack` v4、`manifestVersion: 6`（启动器读取 `vendored{}` 的现行格式）。
 - 移除 `dsh-billion-context`（及其 profile 覆盖层），不再出现在依赖、bundle 或安装包中。
-- 新增 9 个挂载插件：`dshmarket@1.88.1`、`dsh-mobile-plugin@0.5.183`、`dsh-better-sidebar@0.34.0`、`cremator-dsh@0.2.1`、`dsh-windows-mcp@0.2.22`、`dsh-whale-widget@0.4.2`、`dsh-context@0.94.1`、`dsh-blender-plugin@3.1.0-alpha.1`、`@nanmicoder/dsh-agent-teams@0.1.33`。
-- 包体约 35 MB（mobile 的多平台二进制、better-sidebar 与 whale 的资源占主要体积）。
-- 已知兼容性：`dsh-better-sidebar@0.34.0` 声明 `engines.dsh >=0.3.0-rc.1`，在 DSH 0.2.2-rc.5 上启动时会被 DSH 跳过（包仍会正常安装；升级 DSH 或授予 exact-version 豁免后可启用）。`cremator-dsh` 使用 npm 已发布的 0.2.1（上游仓库 0.2.3 尚未发布）；`dsh-blender-plugin` 使用已发布的 3.1.0-alpha.1。
+- 新增 9 个挂载插件：`dshmarket@1.88.1`、`dsh-mobile-plugin@0.5.183`、`dsh-better-sidebar@0.34.0`、`dsh-compaction-weave@0.8.18`、`dsh-windows-mcp@0.2.22`、`dsh-whale-widget@0.4.2`、`dsh-context@0.94.1`、`dsh-blender-plugin@3.1.0-alpha.1`、`@nanmicoder/dsh-agent-teams@0.1.33`。
+- 以 `dsh-compaction-weave@0.8.18` 替换 `cremator-dsh@0.2.1`：后者在实际使用中存在上下文压缩问题，已从依赖、bundle 与包体中移除。
+- 包体约 36 MB（mobile 的多平台二进制、better-sidebar 与 whale 的资源占主要体积）。
+- 已知兼容性：`dsh-better-sidebar@0.34.0` 声明 `engines.dsh >=0.3.0-rc.1`，在 DSH 0.2.2-rc.5 上启动时会被 DSH 跳过（包仍会正常安装；升级 DSH 或授予 exact-version 豁免后可启用）。`dsh-compaction-weave` 声明 `engines.dsh >=0.2.2-rc.1 <1.0.0-0`，与基座兼容；`dsh-blender-plugin` 使用已发布的 3.1.0-alpha.1。
 - 验证：`docs/compat-check.cjs` 静态门禁通过（better-sidebar 记为已知不兼容警告）；`scripts/build-dspack.py` 在 CI 中构建并校验 `vendor/` 的 size/sha256；导入流程在临时 DSH_HOME 上用冷 store 复演通过，`dsh --dump-config` 退出码 0。
 - 安装前提：DSH 0.2.2-rc.5 必须已由启动器安装；导入本身不再联网。
 
@@ -22,8 +23,9 @@ This release turns the pack from "plugin coordinates only, fetch at import time"
 
 - Container upgraded to `.dspack` v4 with `manifestVersion: 6` (the launcher's current `vendored{}` format).
 - Removed `dsh-billion-context` (and its profile override layer) from dependencies, bundles and the package.
-- Mounts nine plugins: `dshmarket@1.88.1`, `dsh-mobile-plugin@0.5.183`, `dsh-better-sidebar@0.34.0`, `cremator-dsh@0.2.1`, `dsh-windows-mcp@0.2.22`, `dsh-whale-widget@0.4.2`, `dsh-context@0.94.1`, `dsh-blender-plugin@3.1.0-alpha.1`, `@nanmicoder/dsh-agent-teams@0.1.33`.
-- Package size is about 35 MB, dominated by the mobile plugin's multi-platform binaries and the better-sidebar / whale assets.
-- Known compatibility: `dsh-better-sidebar@0.34.0` declares `engines.dsh >=0.3.0-rc.1`, so DSH 0.2.2-rc.5 skips that bundle at boot (the package still installs; upgrade DSH or grant the exact-version exemption to enable it). `cremator-dsh` uses the published 0.2.1 (upstream 0.2.3 is unreleased); `dsh-blender-plugin` uses the published 3.1.0-alpha.1.
+- Mounts nine plugins: `dshmarket@1.88.1`, `dsh-mobile-plugin@0.5.183`, `dsh-better-sidebar@0.34.0`, `dsh-compaction-weave@0.8.18`, `dsh-windows-mcp@0.2.22`, `dsh-whale-widget@0.4.2`, `dsh-context@0.94.1`, `dsh-blender-plugin@3.1.0-alpha.1`, `@nanmicoder/dsh-agent-teams@0.1.33`.
+- Replaced `cremator-dsh@0.2.1` with `dsh-compaction-weave@0.8.18`: the former had real-world context-compaction issues and is removed from dependencies, bundles and the package.
+- Package size is about 36 MB, dominated by the mobile plugin's multi-platform binaries and the better-sidebar / whale assets.
+- Known compatibility: `dsh-better-sidebar@0.34.0` declares `engines.dsh >=0.3.0-rc.1`, so DSH 0.2.2-rc.5 skips that bundle at boot (the package still installs; upgrade DSH or grant the exact-version exemption to enable it). `dsh-compaction-weave` declares `engines.dsh >=0.2.2-rc.1 <1.0.0-0`, compatible with the base; `dsh-blender-plugin` uses the published 3.1.0-alpha.1.
 - Verification: the static `docs/compat-check.cjs` gate passes (better-sidebar is recorded as a known-incompatibility warning); `scripts/build-dspack.py` builds the archive in CI and re-checks every `vendor/` size/sha256; the import flow was replayed against a temporary DSH_HOME with a cold store and `dsh --dump-config` exited 0.
 - Prerequisite: DSH 0.2.2-rc.5 must already be installed by the launcher; importing the pack needs no network.

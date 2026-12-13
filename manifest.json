@@ -32,7 +32,7 @@
     "dshmarket",
     "dsh-mobile-plugin",
     "dsh-better-sidebar",
-    "cremator-dsh",
+    "dsh-compaction-weave",
     "dsh-windows-mcp",
     "dsh-whale-widget",
     "dsh-context",
@@ -43,7 +43,7 @@
     "dshmarket": "1.88.1",
     "dsh-mobile-plugin": "0.5.183",
     "dsh-better-sidebar": "0.34.0",
-    "cremator-dsh": "0.2.1",
+    "dsh-compaction-weave": "0.8.18",
     "dsh-windows-mcp": "0.2.22",
     "dsh-whale-widget": "0.4.2",
     "dsh-context": "0.94.1",
@@ -69,11 +69,11 @@
       "size": 6476961,
       "sha256": "662c309197bd6d1678c28f7a826c25ba3b4728f972833cf4b76390861b76025b"
     },
-    "cremator-dsh": {
-      "path": "vendor/cremator-dsh-0.2.1.tgz",
-      "version": "0.2.1",
-      "size": 835112,
-      "sha256": "3b30fa38a8f2fc02951bc4c37aa1401d89fef16295b866666bd489ee8fb8af37"
+    "dsh-compaction-weave": {
+      "path": "vendor/dsh-compaction-weave-0.8.18.tgz",
+      "version": "0.8.18",
+      "size": 2109932,
+      "sha256": "ae3a4a66f110cf583644279c10128a5c3492bc17bd920fcaaa26d4e8acb11685"
     },
     "dsh-windows-mcp": {
       "path": "vendor/dsh-windows-mcp-0.2.22.tgz",

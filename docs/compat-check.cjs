@@ -20,7 +20,7 @@ const expectedPlugins = [
   "dshmarket",
   "dsh-mobile-plugin",
   "dsh-better-sidebar",
-  "cremator-dsh",
+  "dsh-compaction-weave",
   "dsh-windows-mcp",
   "dsh-whale-widget",
   "dsh-context",
@@ -113,10 +113,8 @@ const COMPATIBILITY = {
       "upstream requires DSH 0.3.0-rc.1+; on 0.2.2-rc.5 DSH skips this bundle at boot. " +
       "The package still installs and can be enabled later (upgrade DSH or grant the exact-version exemption)."
   },
-  "cremator-dsh": {
-    peers: {
-      "@deepseek-ai/dsh": ">=0.0.0-0"
-    }
+  "dsh-compaction-weave": {
+    engines: ">=0.2.2-rc.1 <1.0.0-0"
   },
   "dsh-windows-mcp": {
     note: "No DSH engine/peer declaration; windows-mcp bridge row ships disabled until the in-app installer runs."

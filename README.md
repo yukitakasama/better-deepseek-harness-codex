@@ -14,7 +14,8 @@
 - **容器与清单**：`.dspack` v4 + `manifestVersion: 6`，使用启动器的 `vendored{}` 内嵌通道。
 - **移除** `dsh-billion-context`，其依赖、bundle 与 profile 覆盖层一并删除。
 - **新增 8 个插件**（连同保留的 `dshmarket` 共 9 个），版本与来源见下表。
-- 包体约 35 MB，主要来自 mobile 的多平台二进制、better-sidebar 与 whale 的界面资源。
+- **替换压缩插件**：`cremator-dsh` 实际使用存在问题，本版已移除，改用 `dsh-compaction-weave@0.8.18`（声明支持 DSH ≥0.2.2-rc.1）。
+- 包体约 36 MB，主要来自 mobile 的多平台二进制、better-sidebar 与 whale 的界面资源。
 - 安装前提：**DSH 0.2.2-rc.5 必须已由启动器安装**；导入整合包本身不再联网。
 
 ## 本版本插件（9 个）
@@ -24,7 +25,7 @@
 | `dshmarket` | 1.88.1 | DSH 内插件市场：浏览、搜索、安装社区插件 |
 | `dsh-mobile-plugin` | 0.5.183 | 手机远程操控 DSH：iOS/Android 客户端、局域网配对、headless 宿主 |
 | `dsh-better-sidebar` | 0.34.0 | 开放侧边栏底座：文件编辑、终端、Git、侧边对话、子代理页面 |
-| `cremator-dsh` | 0.2.1 | 上下文重写式压缩（分层压缩 / 记忆整理） |
+| `dsh-compaction-weave` | 0.8.18 | 上下文压缩（weave）：增量摘要、要求保留、历史回查、审计校验与故障诊断 |
 | `dsh-windows-mcp` | 0.2.22 | Windows 桌面自动化：内置 MCP 客户端桥接 Windows-MCP |
 | `dsh-whale-widget` | 0.4.2 | 界面右下角的 DeepSeek 余额鲸鱼挂件 |
 | `dsh-context` | 0.94.1 | 上下文洞察：组成、演进与多 Agent 协作 |
@@ -34,7 +35,7 @@
 ## 兼容性与验证状态
 
 - `dsh-better-sidebar@0.34.0` 声明 `engines.dsh >=0.3.0-rc.1`：在 DSH 0.2.2-rc.5 上会被 DSH 在启动时跳过（包仍正常安装；升级 DSH 或授予 exact-version 豁免后可启用）。`docs/compat-check.cjs` 将其记录为“已知不兼容”警告，不阻断发布门禁。
-- `cremator-dsh` 使用 npm 已发布的 0.2.1（上游仓库 0.2.3 尚未发布）；`dsh-blender-plugin` 使用已发布的 3.1.0-alpha.1。
+- `dsh-compaction-weave@0.8.18` 声明 `engines.dsh >=0.2.2-rc.1 <1.0.0-0`，与基座 0.2.2-rc.5 兼容；`dsh-blender-plugin` 使用已发布的 3.1.0-alpha.1。
 - CI 校验 `vendor/` 中每个 tarball 的 size/sha256 与 manifest 声明一致，并检查静态元数据；这不等于逐个插件的运行时认证。
 - 导入流程在临时 DSH_HOME 上以冷 store + `--offline` 复演通过，`dsh --dump-config` 退出码 0。
 
