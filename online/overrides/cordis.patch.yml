@@ -1,0 +1,4 @@
+# Profile-level overrides for the online pack.
+# 本包不附加任何 profile 覆盖：每个插件通过自己的 dsh.bundle.patch 层挂载。
+# 保留此文件是为了让 .dspack 携带标准的 profile 覆盖槽位。
+[]

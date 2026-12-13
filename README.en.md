@@ -50,6 +50,22 @@ Or import the `.dspack` from a local file in the DSH launcher (the import itself
 
 > WorkBuddy model access is not included. Use the older plugin matching DSH 0.2.1-rc.2 if you need it.
 
+## Online edition (non-offline)
+
+Besides the offline pack described above, the repository also carries an **online** source
+tree ([`online/`](online/README.md)). Its `.dspack` follows the current PackForge contract
+(manifest v5 / `.dspack` v3), is about 3 KB, and records only the nine plugins' exact versions
+and sources; the launcher downloads them from the npm registry on import.
+
+```bash
+python3 scripts/build-dspack-online.py . dist
+# dist/better-deepseek-harness-codex-3.2.1-online.dspack
+```
+
+- Same plugin versions as the offline pack; no embedded `vendor/`, no GitHub access.
+- Importing needs network access to npm; npmmirror (`https://registry.npmmirror.com`) works.
+- See [`online/README.md`](online/README.md) for details and the sources table.
+
 ## v3.2.0-pre.2 changes
 
 - **Host upgrade**: DSH `0.2.2-rc.1` → `0.2.2-rc.5`.

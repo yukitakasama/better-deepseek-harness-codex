@@ -1,0 +1,53 @@
+{
+  "manifestVersion": 5,
+  "type": "profile",
+  "name": "better-deepseek-harness-codex",
+  "version": "3.2.1",
+  "displayName": {
+    "zh-CN": "更好的 deepseek harness（codex 风格·在线版）",
+    "en-US": "Better DeepSeek Harness (Codex Style, Online)"
+  },
+  "description": {
+    "zh-CN": "面向 Coding 用户的 DSH 整合包（在线版）。基于 DSH 0.2.2-rc.5，挂载 9 个插件；包内只记录插件清单、精确版本与来源，导入时由启动器从 npm registry 自动下载并安装，不内嵌 vendor tarball。",
+    "en-US": "Online DSH modpack for coding workflows, based on DSH 0.2.2-rc.5. The pack records only the plugin list, exact versions and sources; on import the launcher downloads and installs them from the npm registry, with no vendored tarballs."
+  },
+  "author": "yukitakasama",
+  "category": "coding",
+  "dshVersion": "0.2.2-rc.5",
+  "dshVersions": [
+    "0.2.2-rc.5"
+  ],
+  "launchers": {
+    "dshl": {
+      "supported": true
+    },
+    "dsh-packforge-app": {
+      "supported": true
+    }
+  },
+  "profileName": "better-deepseek-harness-codex",
+  "bundles": [
+    "@deepseek-ai/dsh-base",
+    "@deepseek-ai/dsh-web-app",
+    "dshmarket",
+    "dsh-mobile-plugin",
+    "dsh-better-sidebar",
+    "billion-context",
+    "dsh-windows-mcp",
+    "dsh-whale-widget",
+    "dsh-context",
+    "dsh-blender-plugin",
+    "@nanmicoder/dsh-agent-teams"
+  ],
+  "dependencies": {
+    "dshmarket": "1.88.1",
+    "dsh-mobile-plugin": "0.5.183",
+    "dsh-better-sidebar": "0.34.0",
+    "billion-context": "0.1.219",
+    "dsh-windows-mcp": "0.2.22",
+    "dsh-whale-widget": "0.4.2",
+    "dsh-context": "0.94.1",
+    "dsh-blender-plugin": "3.1.0-alpha.1",
+    "@nanmicoder/dsh-agent-teams": "0.1.33"
+  }
+}
