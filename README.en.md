@@ -12,7 +12,6 @@ Built on **DSH 0.2.2-rc.5**, current version **3.2.1** (stable / GitHub Latest).
 
 - **Fully offline**: all nine plugins ship as self-contained tarballs inside the `.dspack`. Each plugin's runtime dependencies (`node_modules`) are bundled inside its own tarball and the pack's `dependencies` are empty; the launcher goes through `vendor/` → `.dspack-sources` → `file:`, so `pnpm install` only links local files and never touches the npm registry or GitHub (verified with a cold pnpm store and `--offline`, 9/9).
 - **Container and manifest**: `.dspack` v4 with `manifestVersion: 6`, using the launcher's `vendored{}` path.
-- **Removed** `dsh-billion-context` together with its dependency, bundle and profile override layer.
 - **Adds eight plugins** (nine mounted in total including `dshmarket`); versions are listed below.
 - **Replaced the compaction plugin**: `dsh-compaction-weave` did not work well in real use, so it is removed and compaction is handled by `dsh-billion-context@1.0.2` (native in-process compaction, no external proxy).
 - The package is about 34 MB, dominated by the mobile plugin's multi-platform binaries and the better-sidebar / whale assets.

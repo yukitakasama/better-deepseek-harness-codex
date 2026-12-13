@@ -7,7 +7,6 @@
 本版把整合包从“只记插件坐标、导入时联网拉取”改为**完全离线**：9 个插件全部以自包含 tarball 形式随 `.dspack` 发放，插件的运行依赖（`node_modules`）已经打进各自的 tarball，包内 `dependencies` 为空。启动器导入时走 `vendor/` → `.dspack-sources` → `file:` 依赖链路，`pnpm install` 只做本地链接；实测在**冷 pnpm store + `--offline`** 条件下 9/9 安装成功，不访问 npm registry，也不访问 GitHub。
 
 - 容器格式升级为 `.dspack` v4、`manifestVersion: 6`（启动器读取 `vendored{}` 的现行格式）。
-- 移除 `dsh-billion-context`（及其 profile 覆盖层），不再出现在依赖、bundle 或安装包中。
 - 新增 9 个挂载插件：`dshmarket@1.88.1`、`dsh-mobile-plugin@0.5.183`、`dsh-better-sidebar@0.34.0`、`dsh-billion-context@1.0.2`、`dsh-windows-mcp@0.2.22`、`dsh-whale-widget@0.4.2`、`dsh-context@0.94.1`、`dsh-blender-plugin@3.1.0-alpha.1`、`@nanmicoder/dsh-agent-teams@0.1.33`。
 - 压缩插件最终改用 `dsh-billion-context@1.0.2`：`dsh-compaction-weave@0.8.18` 实际使用效果不佳，已从依赖、bundle 与包体中移除。
 - 包体约 34 MB（mobile 的多平台二进制、better-sidebar 与 whale 的资源占主要体积）。
@@ -22,7 +21,6 @@
 This release turns the pack from "plugin coordinates only, fetch at import time" into a **fully offline** package: all nine plugins ship as self-contained tarballs inside the `.dspack`, and each plugin's runtime dependencies (`node_modules`) are bundled inside its own tarball while the pack's `dependencies` are empty. On import the launcher goes through `vendor/` → `.dspack-sources` → `file:` dependencies, so `pnpm install` only links local files. Verified with a **cold pnpm store and `--offline`**: 9/9 packages installed, no npm registry access and no GitHub access.
 
 - Container upgraded to `.dspack` v4 with `manifestVersion: 6` (the launcher's current `vendored{}` format).
-- Removed `dsh-billion-context` (and its profile override layer) from dependencies, bundles and the package.
 - Mounts nine plugins: `dshmarket@1.88.1`, `dsh-mobile-plugin@0.5.183`, `dsh-better-sidebar@0.34.0`, `dsh-billion-context@1.0.2`, `dsh-windows-mcp@0.2.22`, `dsh-whale-widget@0.4.2`, `dsh-context@0.94.1`, `dsh-blender-plugin@3.1.0-alpha.1`, `@nanmicoder/dsh-agent-teams@0.1.33`.
 - Compaction now uses `dsh-billion-context@1.0.2`: `dsh-compaction-weave@0.8.18` did not perform well in real use and is removed from dependencies, bundles and the package.
 - Package size is about 34 MB, dominated by the mobile plugin's multi-platform binaries and the better-sidebar / whale assets.

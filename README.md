@@ -12,7 +12,6 @@
 
 - **完全离线**：9 个插件全部以自包含 tarball 随 `.dspack` 发放。每个插件的运行依赖（`node_modules`）已打进它自己的 tarball，包内 `dependencies` 为空；导入时启动器走 `vendor/` → `.dspack-sources` → `file:` 链路，`pnpm install` 只做本地链接，不访问 npm registry，也不访问 GitHub（冷 pnpm store + `--offline` 实测 9/9）。
 - **容器与清单**：`.dspack` v4 + `manifestVersion: 6`，使用启动器的 `vendored{}` 内嵌通道。
-- **移除** `dsh-billion-context`，其依赖、bundle 与 profile 覆盖层一并删除。
 - **新增 8 个插件**（连同保留的 `dshmarket` 共 9 个），版本与来源见下表。
 - **替换压缩插件**：`dsh-compaction-weave` 实际使用效果不佳，本版已移除，压缩改由 `dsh-billion-context@1.0.2`（原生进程内压缩，无外部代理）承担。
 - 包体约 34 MB，主要来自 mobile 的多平台二进制、better-sidebar 与 whale 的界面资源。
