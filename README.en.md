@@ -14,8 +14,8 @@ Built on **DSH 0.2.2-rc.5**, current version **3.2.1** (stable / GitHub Latest).
 - **Container and manifest**: `.dspack` v4 with `manifestVersion: 6`, using the launcher's `vendored{}` path.
 - **Removed** `dsh-billion-context` together with its dependency, bundle and profile override layer.
 - **Adds eight plugins** (nine mounted in total including `dshmarket`); versions are listed below.
-- **Replaced the compaction plugin**: `cremator-dsh` had real-world issues, so it is removed and replaced by `dsh-compaction-weave@0.8.18` (declares DSH ≥0.2.2-rc.1).
-- The package is about 36 MB, dominated by the mobile plugin's multi-platform binaries and the better-sidebar / whale assets.
+- **Replaced the compaction plugin**: `dsh-compaction-weave` did not work well in real use, so it is removed and compaction is handled by `dsh-billion-context@1.0.2` (native in-process compaction, no external proxy).
+- The package is about 34 MB, dominated by the mobile plugin's multi-platform binaries and the better-sidebar / whale assets.
 - Prerequisite: **DSH 0.2.2-rc.5 must already be installed by the launcher**; importing the pack itself needs no network.
 
 ## Plugins In This Version (9)
@@ -25,7 +25,7 @@ Built on **DSH 0.2.2-rc.5**, current version **3.2.1** (stable / GitHub Latest).
 | `dshmarket` | 1.88.1 | In-DSH plugin marketplace: browse, search and install community plugins |
 | `dsh-mobile-plugin` | 0.5.183 | Remote control DSH from phones: iOS/Android client, LAN pairing, headless host |
 | `dsh-better-sidebar` | 0.34.0 | Open sidebar foundation: file editing, terminal, Git, side chat, sub-agent pages |
-| `dsh-compaction-weave` | 0.8.18 | Context compaction (weave): incremental summaries, requirement retention, history recall, audit verification and diagnostics |
+| `dsh-billion-context` | 1.0.2 | Native context compaction: in-process implementation, no external proxy service |
 | `dsh-windows-mcp` | 0.2.22 | Windows desktop automation through the in-box MCP bridge to Windows-MCP |
 | `dsh-whale-widget` | 0.4.2 | DeepSeek balance whale widget in the lower-right corner |
 | `dsh-context` | 0.94.1 | Context insight: composition, evolution and multi-agent collaboration |
@@ -35,7 +35,7 @@ Built on **DSH 0.2.2-rc.5**, current version **3.2.1** (stable / GitHub Latest).
 ## Compatibility and Validation
 
 - `dsh-better-sidebar@0.34.0` declares `engines.dsh >=0.3.0-rc.1`; on DSH 0.2.2-rc.5 DSH skips that bundle at boot (the package still installs; upgrade DSH or grant the exact-version exemption to enable it). `docs/compat-check.cjs` records it as a known-incompatibility warning and does not block the release gate.
-- `dsh-compaction-weave@0.8.18` declares `engines.dsh >=0.2.2-rc.1 <1.0.0-0`, compatible with the 0.2.2-rc.5 base; `dsh-blender-plugin` uses the published 3.1.0-alpha.1.
+- `dsh-billion-context@1.0.2` declares no `engines.dsh` range (only Node ≥20); mounting on DSH 0.2.2-rc.5 was verified; `dsh-blender-plugin` uses the published 3.1.0-alpha.1.
 - CI verifies every `vendor/` tarball's size/sha256 against the manifest and checks static metadata; this is not a runtime certification of each plugin.
 - The import flow was replayed against a temporary DSH_HOME with a cold store and `--offline`; `dsh --dump-config` exited 0.
 
