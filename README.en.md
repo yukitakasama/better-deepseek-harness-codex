@@ -3,73 +3,52 @@
 简体中文 | English
 
 A DeepSeek Harness modpack for **Coding users**, aligned with the style and features of Codex.
-Built on **DSH 0.2.2-rc.5**, prerelease version **3.2.1-pre-1**.
+Built on **DSH 0.2.2-rc.5**, current version **3.2.1** (stable / GitHub Latest).
 
 > Modpack identifier: `better-deepseek-harness-codex` (repo name / `.dspack` prefix / profile name).
 > Community modpack — not an official DeepSeek product.
 
-## 3.2.1-pre-1
+## 3.2.1
 
-- **Host**: DSH 0.2.2-rc.5.
-- This version installs exactly two optional plugins, in fixed order: `dshmarket`, then `dsh-billion-context`; official `dsh-base` and `dsh-web-app` remain only as DSH core runtime bundles.
-- Apart from those official core bundles, no other plugin appears in dependencies, bundles, install scripts, or packed content; `node docs/compat-check.cjs` rejects extras and reordered declarations.
-- `dsh-billion-context` is pinned to Git commit `0aeb85072b3c06594969eefc69ea5050b38e7e50`; its source package is named `dsh-billion-context-native`, while this pack deliberately uses the required dependency and bundle name `dsh-billion-context`.
-- Runtime validation uses DSH 0.2.2-rc.5 and passes `dsh --dump-config` with a clean exit.
+- **Fully offline**: all nine plugins ship as self-contained tarballs inside the `.dspack`. Each plugin's runtime dependencies (`node_modules`) are bundled inside its own tarball and the pack's `dependencies` are empty; the launcher goes through `vendor/` → `.dspack-sources` → `file:`, so `pnpm install` only links local files and never touches the npm registry or GitHub (verified with a cold pnpm store and `--offline`, 9/9).
+- **Container and manifest**: `.dspack` v4 with `manifestVersion: 6`, using the launcher's `vendored{}` path.
+- **Removed** `dsh-billion-context` together with its dependency, bundle and profile override layer.
+- **Adds eight plugins** (nine mounted in total including `dshmarket`); versions are listed below.
+- The package is about 35 MB, dominated by the mobile plugin's multi-platform binaries and the better-sidebar / whale assets.
+- Prerequisite: **DSH 0.2.2-rc.5 must already be installed by the launcher**; importing the pack itself needs no network.
 
-## Historical release notes
+## Plugins In This Version (9)
 
-- **Host**: DSH 0.2.2-rc.5. The prior release mounted 10 plugins.
-- Updates published npm plugin versions and GitHub source pins, and adds `dsh-ptc-python-win` and `dsh-flash-presets`.
-- DSH compatibility is unverified for `dsh-ptc-python-win` and `dsh-bili-whale`; neither declares a DSH compatibility range.
-- Release tag: `v3.2.0`, stable and marked GitHub Latest.
-- `dsh-deepseek-stack` exposes the 29 upstream skills; the pack remains based on DSH 0.2.2-rc.5.
-- **Install into a fresh profile**; do not overwrite a v2.x profile in place — the plugin sets only half overlap.
-- Per-plugin evidence (peer matrix / `dshReleases` / `engines.dsh` / README / release notes) is in `docs/release-notes-v3.0.1.md` and `docs/release-notes-v3.0.0.md`.
-
-## Plugins In This Version (2 only)
-
-One command for the core of a Codex-style coding workbench:
-
-- **Plugin marketplace** — browse and search community plugins inside DSH with `dshmarket@1.88.1`.
-- **Context compression** — native in-process context compression with `dsh-billion-context`; it installs no external proxy or other plugin.
-
-`dshmarket` allows a user to install community plugins at runtime. That does not change the pack itself: this pack declares and installs only the two optional plugins above.
-
-### Removed for compatibility (historical record, not removed in this branch)
-
-Upstream has **not explicitly declared** 0.2.1-rc.2 support for these (or explicitly does not support it). They are removed to avoid a gate rejection or a startup crash; re-evaluate them individually only after upstream publishes an update.
-
-| Plugin | Former pinned version | Why it was removed |
+| Plugin | Version | Purpose |
 |---|---|---|
-| `dsh-ops` | 0.3.0 | Upstream 0.4.1 only covers it via `^0.2.0-rc.2`; rc.2 is never named |
-| `@goodandready/dsh-context-lens` | 0.1.28 | Range coverage only (`^0.1.7-rc.2 \|\| ^0.2.0-rc.1`) |
-| `@goodandready/dsh-key-limits` | 0.2.19 | No `@deepseek-ai/dsh-*` peer at all → cannot confirm |
-| `dsh-plugin-wallpaper-engine` | 1.2.0 | Range coverage only (`>=0.2.0-rc.1`); 1.4.0 also splits into 8 packages |
-| `@modusensus/dsh-mneme` | 0.8.13 | Range coverage only; 0.9.4 adds a `dsh-better-sidebar` peer |
-| `@mrweicodes/dsh-loop-guard` | 1.0.8 | Range coverage only; no upstream update since 2026-10-09 |
-| `dsh-computer-use-win` | 0.2.3 | No `@deepseek-ai/dsh-*` peer at all → cannot confirm |
-| `dsh-computer-use` | fork `72f390a` | Peers are all `*`, no compat statement; upstream stopped at 2026-09-15 |
-| `dsh-prompt` | 0.3.0 | Only `engines.dsh >=0.2.0-rc.2` range coverage, no rc named |
-| `@liustack/modlens` | 3.26.6 | No peer / engines declaration at all → cannot confirm |
-| `dsh-effort-slider` | 1.3.1 | No compat statement at all; upstream stopped at 2026-09-26 → cannot confirm |
-| `dsh-agent-arena` | fork `25e2c55` | Upstream Tikzen 0.7.0 **pins `0.2.0-rc.2` exactly** → not adapted |
-| `@tencent-connect/dsh-qqbot` | fork `7e88006` | Range coverage only (`>=0.1.0-rc.6`); upstream 0.5.2 does not name rc.2 either |
+| `dshmarket` | 1.88.1 | In-DSH plugin marketplace: browse, search and install community plugins |
+| `dsh-mobile-plugin` | 0.5.183 | Remote control DSH from phones: iOS/Android client, LAN pairing, headless host |
+| `dsh-better-sidebar` | 0.34.0 | Open sidebar foundation: file editing, terminal, Git, side chat, sub-agent pages |
+| `cremator-dsh` | 0.2.1 | Rewriting context compression (tiered compaction / memory curation) |
+| `dsh-windows-mcp` | 0.2.22 | Windows desktop automation through the in-box MCP bridge to Windows-MCP |
+| `dsh-whale-widget` | 0.4.2 | DeepSeek balance whale widget in the lower-right corner |
+| `dsh-context` | 0.94.1 | Context insight: composition, evolution and multi-agent collaboration |
+| `dsh-blender-plugin` | 3.1.0-alpha.1 | Blender bridge: 15 model tools driving GUI / headless Blender |
+| `@nanmicoder/dsh-agent-teams` | 0.1.33 | Agent Teams multi-agent collaboration: task assignment, parallel runs, team comms |
 
 ## Compatibility and Validation
 
-The manifest declares 10 plugins. `dsh-flash-presets` declares a DSH range covering rc.5; `dsh-ptc-python-win` and `dsh-bili-whale` have no DSH compatibility declaration. CI checks static metadata and the dspack build; it does not certify every plugin at runtime.
+- `dsh-better-sidebar@0.34.0` declares `engines.dsh >=0.3.0-rc.1`; on DSH 0.2.2-rc.5 DSH skips that bundle at boot (the package still installs; upgrade DSH or grant the exact-version exemption to enable it). `docs/compat-check.cjs` records it as a known-incompatibility warning and does not block the release gate.
+- `cremator-dsh` uses the published 0.2.1 (upstream 0.2.3 is unreleased); `dsh-blender-plugin` uses the published 3.1.0-alpha.1.
+- CI verifies every `vendor/` tarball's size/sha256 against the manifest and checks static metadata; this is not a runtime certification of each plugin.
+- The import flow was replayed against a temporary DSH_HOME with a cold store and `--offline`; `dsh --dump-config` exited 0.
 
-## Installation
+## Install
 
-Requires **DSH 0.2.2-rc.5** (this modpack's `dshVersion` pins exactly that version). DSH 0.2.2-rc.5 requires Node `>=24.9.0`.
+Requires **DSH 0.2.2-rc.5** (this pack pins that version exactly). Running DSH 0.2.2-rc.5 also needs Node `>=24.9.0`.
 
 ```bash
 dsh --profile better-deepseek-harness-codex
 ```
 
-Or import the `.dspack` from the DSH launcher.
+Or import the `.dspack` from a local file in the DSH launcher (the import itself is offline).
 
-> This release does not include WorkBuddy model access. Use the older DSH 0.2.1-rc.2-compatible plugin separately if needed.
+> WorkBuddy model access is not included. Use the older plugin matching DSH 0.2.1-rc.2 if you need it.
 
 ## v3.2.0-pre.2 changes
 

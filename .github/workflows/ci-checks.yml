@@ -90,8 +90,21 @@ jobs:
               if packed != manifest:
                   raise SystemExit("packed manifest differs from repository manifest")
               dspack_meta = json.loads(archive.read("dspack.json"))
-              if dspack_meta != {"format": "dspack", "version": 3}:
+              if dspack_meta != {"format": "dspack", "version": 4}:
                   raise SystemExit("unexpected dspack format metadata")
-          print(f"validated {dspack} ({len(entries)} entries)")
+              vendored = packed.get("vendored")
+              if not isinstance(vendored, dict) or not vendored:
+                  raise SystemExit("packed manifest has no vendored plugins")
+              for pid, meta in vendored.items():
+                  rel = meta.get("path")
+                  if rel not in entries:
+                      raise SystemExit(f"vendored tarball missing from archive: {rel}")
+                  data = archive.read(rel)
+                  digest_v = hashlib.sha256(data).hexdigest()
+                  if len(data) != meta.get("size") or digest_v != meta.get("sha256"):
+                      raise SystemExit(f"vendored tarball size/sha256 mismatch: {rel}")
+                  if packed.get("dependencies", {}).get(pid) != meta.get("version"):
+                      raise SystemExit(f"vendored version does not match dependencies: {pid}")
+          print(f"validated {dspack} ({len(entries)} entries, {len(vendored)} vendored)")
           print(f"sha256 {digest}")
           PY

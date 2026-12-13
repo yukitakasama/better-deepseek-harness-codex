@@ -1,15 +1,15 @@
 {
-  "manifestVersion": 5,
+  "manifestVersion": 6,
   "type": "profile",
   "name": "better-deepseek-harness-codex",
-  "version": "3.2.1-pre-1",
+  "version": "3.2.1",
   "displayName": {
     "zh-CN": "更好的 deepseek harness（codex 风格）",
     "en-US": "Better DeepSeek Harness (Codex Style)"
   },
   "description": {
-    "zh-CN": "面向 Coding 用户的 DSH 整合包。基于 DSH 0.2.2-rc.5，仅挂载 dshmarket、dsh-billion-context 两个插件。",
-    "en-US": "A coding-oriented DSH modpack based on DSH 0.2.2-rc.5, mounting only dshmarket and dsh-billion-context."
+    "zh-CN": "面向 Coding 用户的 DSH 整合包（离线版）。基于 DSH 0.2.2-rc.5，挂载 9 个插件；插件本体与运行依赖全部随包内嵌，导入时不联网。",
+    "en-US": "Offline DSH modpack for coding workflows, based on DSH 0.2.2-rc.5. Nine plugins ship inside the package with their runtime dependencies bundled; importing needs no network."
   },
   "author": "yukitakasama",
   "category": "coding",
@@ -30,10 +30,80 @@
     "@deepseek-ai/dsh-base",
     "@deepseek-ai/dsh-web-app",
     "dshmarket",
-    "dsh-billion-context"
+    "dsh-mobile-plugin",
+    "dsh-better-sidebar",
+    "cremator-dsh",
+    "dsh-windows-mcp",
+    "dsh-whale-widget",
+    "dsh-context",
+    "dsh-blender-plugin",
+    "@nanmicoder/dsh-agent-teams"
   ],
   "dependencies": {
     "dshmarket": "1.88.1",
-    "dsh-billion-context": "github:zrtzrt/dsh-billion-context-native#0aeb85072b3c06594969eefc69ea5050b38e7e50"
+    "dsh-mobile-plugin": "0.5.183",
+    "dsh-better-sidebar": "0.34.0",
+    "cremator-dsh": "0.2.1",
+    "dsh-windows-mcp": "0.2.22",
+    "dsh-whale-widget": "0.4.2",
+    "dsh-context": "0.94.1",
+    "dsh-blender-plugin": "3.1.0-alpha.1",
+    "@nanmicoder/dsh-agent-teams": "0.1.33"
+  },
+  "vendored": {
+    "dshmarket": {
+      "path": "vendor/dshmarket-1.88.1.tgz",
+      "version": "1.88.1",
+      "size": 1918530,
+      "sha256": "7f3c3c6cb01dc4c4a0659b113f88cb80d5d5a590a74f488b853b9d741f7bcd1e"
+    },
+    "dsh-mobile-plugin": {
+      "path": "vendor/dsh-mobile-plugin-0.5.183.tgz",
+      "version": "0.5.183",
+      "size": 12021956,
+      "sha256": "15c103052b539ed76e5cc5e0219ba41729ddce1d7bcc64ddaa9e2411d78fc9d9"
+    },
+    "dsh-better-sidebar": {
+      "path": "vendor/dsh-better-sidebar-0.34.0.tgz",
+      "version": "0.34.0",
+      "size": 6476961,
+      "sha256": "662c309197bd6d1678c28f7a826c25ba3b4728f972833cf4b76390861b76025b"
+    },
+    "cremator-dsh": {
+      "path": "vendor/cremator-dsh-0.2.1.tgz",
+      "version": "0.2.1",
+      "size": 835112,
+      "sha256": "3b30fa38a8f2fc02951bc4c37aa1401d89fef16295b866666bd489ee8fb8af37"
+    },
+    "dsh-windows-mcp": {
+      "path": "vendor/dsh-windows-mcp-0.2.22.tgz",
+      "version": "0.2.22",
+      "size": 120679,
+      "sha256": "1f0e7b5f8d16bde8e87f8150690da8b6c5a05ea45986e5af42a0691f3124c691"
+    },
+    "dsh-whale-widget": {
+      "path": "vendor/dsh-whale-widget-0.4.2.tgz",
+      "version": "0.4.2",
+      "size": 5699580,
+      "sha256": "340fe42d7d1c9eed904e54c8973f304472b8600af5eb90416205ed78ad588a4a"
+    },
+    "dsh-context": {
+      "path": "vendor/dsh-context-0.94.1.tgz",
+      "version": "0.94.1",
+      "size": 1529464,
+      "sha256": "22af6854634b89833e34fdafa7b1480233a6fd0f75a89b64d9b5aa1b694c164b"
+    },
+    "dsh-blender-plugin": {
+      "path": "vendor/dsh-blender-plugin-3.1.0-alpha.1.tgz",
+      "version": "3.1.0-alpha.1",
+      "size": 2401324,
+      "sha256": "09a98a3657ad1e553012442141e2454fb945ae9abfcf95a158617954e865e179"
+    },
+    "@nanmicoder/dsh-agent-teams": {
+      "path": "vendor/nanmicoder-dsh-agent-teams-0.1.33.tgz",
+      "version": "0.1.33",
+      "size": 3885953,
+      "sha256": "b0b6e0d04001482353679a75359dcc6102243b1a9bbde6b09958bc474768691f"
+    }
   }
 }

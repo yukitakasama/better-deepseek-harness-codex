@@ -1,13 +1,4 @@
-# Disable the source package's internal entry and expose the required public
-# bundle id through the dependency alias dsh-billion-context.
-- id: billion-context-native
-  disabled: true
-- insert:
-    - id: dsh-billion-context
-      name: dsh-billion-context
-      config:
-        enabled: true
-        nudgeGrowthTokens: 40000
-        emergencyThresholdRatio: 0.85
-        preserveRecentMessages: 3
-        minCompressTokens: 1000
+# Profile-level overrides for this pack.
+# 本包不附加任何 profile 覆盖：每个插件通过自己的 dsh.bundle.patch 层挂载。
+# 保留此文件是为了让 .dspack 携带标准的 profile 覆盖槽位。
+[]

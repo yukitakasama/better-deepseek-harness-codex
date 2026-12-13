@@ -3,7 +3,14 @@
   "private": true,
   "dependencies": {
     "dshmarket": "1.88.1",
-    "dsh-billion-context": "github:zrtzrt/dsh-billion-context-native#0aeb85072b3c06594969eefc69ea5050b38e7e50"
+    "dsh-mobile-plugin": "0.5.183",
+    "dsh-better-sidebar": "0.34.0",
+    "cremator-dsh": "0.2.1",
+    "dsh-windows-mcp": "0.2.22",
+    "dsh-whale-widget": "0.4.2",
+    "dsh-context": "0.94.1",
+    "dsh-blender-plugin": "3.1.0-alpha.1",
+    "@nanmicoder/dsh-agent-teams": "0.1.33"
   },
   "dsh": {
     "profile": {
@@ -11,7 +18,14 @@
         "@deepseek-ai/dsh-base",
         "@deepseek-ai/dsh-web-app",
         "dshmarket",
-        "dsh-billion-context"
+        "dsh-mobile-plugin",
+        "dsh-better-sidebar",
+        "cremator-dsh",
+        "dsh-windows-mcp",
+        "dsh-whale-widget",
+        "dsh-context",
+        "dsh-blender-plugin",
+        "@nanmicoder/dsh-agent-teams"
       ]
     }
   }
