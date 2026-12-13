@@ -20,7 +20,7 @@ const expectedPlugins = [
   "dshmarket",
   "dsh-mobile-plugin",
   "dsh-better-sidebar",
-  "dsh-billion-context",
+  "billion-context",
   "dsh-windows-mcp",
   "dsh-whale-widget",
   "dsh-context",
@@ -113,8 +113,8 @@ const COMPATIBILITY = {
       "upstream requires DSH 0.3.0-rc.1+; on 0.2.2-rc.5 DSH skips this bundle at boot. " +
       "The package still installs and can be enabled later (upgrade DSH or grant the exact-version exemption)."
   },
-  "dsh-billion-context": {
-    note: "No DSH engines.dsh declaration (only engines.node >=20); native in-process compaction plugin, verified mounting on DSH 0.2.2-rc.5."
+  "billion-context": {
+    note: "No engines.dsh declaration (only engines.node >=20); ships its own dsh.bundle.patch.yml, verified to mount on DSH 0.2.2-rc.5."
   },
   "dsh-windows-mcp": {
     note: "No DSH engine/peer declaration; windows-mcp bridge row ships disabled until the in-app installer runs."

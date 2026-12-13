@@ -32,7 +32,7 @@
     "dshmarket",
     "dsh-mobile-plugin",
     "dsh-better-sidebar",
-    "dsh-billion-context",
+    "billion-context",
     "dsh-windows-mcp",
     "dsh-whale-widget",
     "dsh-context",
@@ -43,7 +43,7 @@
     "dshmarket": "1.88.1",
     "dsh-mobile-plugin": "0.5.183",
     "dsh-better-sidebar": "0.34.0",
-    "dsh-billion-context": "1.0.2",
+    "billion-context": "0.1.219",
     "dsh-windows-mcp": "0.2.22",
     "dsh-whale-widget": "0.4.2",
     "dsh-context": "0.94.1",
@@ -69,11 +69,11 @@
       "size": 6476961,
       "sha256": "662c309197bd6d1678c28f7a826c25ba3b4728f972833cf4b76390861b76025b"
     },
-    "dsh-billion-context": {
-      "path": "vendor/dsh-billion-context-1.0.2.tgz",
-      "version": "1.0.2",
-      "size": 80571,
-      "sha256": "a711e8b9fe67940afc7c3a66e2e8a46c4ef22250bce1e9360fa6cbf818f49c0b"
+    "billion-context": {
+      "path": "vendor/billion-context-0.1.219.tgz",
+      "version": "0.1.219",
+      "size": 25757237,
+      "sha256": "9f5c19ce4a347672dc8c645a33b1c60dd97bf8f386e00673c56ed1c02688502f"
     },
     "dsh-windows-mcp": {
       "path": "vendor/dsh-windows-mcp-0.2.22.tgz",

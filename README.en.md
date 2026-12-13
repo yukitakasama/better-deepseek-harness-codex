@@ -13,8 +13,8 @@ Built on **DSH 0.2.2-rc.5**, current version **3.2.1** (stable / GitHub Latest).
 - **Fully offline**: all nine plugins ship as self-contained tarballs inside the `.dspack`. Each plugin's runtime dependencies (`node_modules`) are bundled inside its own tarball and the pack's `dependencies` are empty; the launcher goes through `vendor/` → `.dspack-sources` → `file:`, so `pnpm install` only links local files and never touches the npm registry or GitHub (verified with a cold pnpm store and `--offline`, 9/9).
 - **Container and manifest**: `.dspack` v4 with `manifestVersion: 6`, using the launcher's `vendored{}` path.
 - **Adds eight plugins** (nine mounted in total including `dshmarket`); versions are listed below.
-- **Replaced the compaction plugin**: `dsh-compaction-weave` did not work well in real use, so it is removed and compaction is handled by `dsh-billion-context@1.0.2` (native in-process compaction, no external proxy).
-- The package is about 34 MB, dominated by the mobile plugin's multi-platform binaries and the better-sidebar / whale assets.
+- **Replaced the compaction plugin**: `dsh-compaction-weave` did not work well in real use, so it is removed and compaction now uses [`ranxianglei/billion-context`](https://github.com/ranxianglei/billion-context) `0.1.219` (native DSH bundle).
+- The package is about 60 MB, dominated by the mobile plugin's multi-platform binaries, billion-context's image-processing dependencies, and the better-sidebar / whale assets.
 - Prerequisite: **DSH 0.2.2-rc.5 must already be installed by the launcher**; importing the pack itself needs no network.
 
 ## Plugins In This Version (9)
@@ -24,7 +24,7 @@ Built on **DSH 0.2.2-rc.5**, current version **3.2.1** (stable / GitHub Latest).
 | `dshmarket` | 1.88.1 | In-DSH plugin marketplace: browse, search and install community plugins |
 | `dsh-mobile-plugin` | 0.5.183 | Remote control DSH from phones: iOS/Android client, LAN pairing, headless host |
 | `dsh-better-sidebar` | 0.34.0 | Open sidebar foundation: file editing, terminal, Git, side chat, sub-agent pages |
-| `dsh-billion-context` | 1.0.2 | Native context compaction: in-process implementation, no external proxy service |
+| `billion-context` | 0.1.219 | Context compression: small windows, fewer tokens, month-long sessions (ranxianglei/billion-context) |
 | `dsh-windows-mcp` | 0.2.22 | Windows desktop automation through the in-box MCP bridge to Windows-MCP |
 | `dsh-whale-widget` | 0.4.2 | DeepSeek balance whale widget in the lower-right corner |
 | `dsh-context` | 0.94.1 | Context insight: composition, evolution and multi-agent collaboration |
@@ -34,7 +34,7 @@ Built on **DSH 0.2.2-rc.5**, current version **3.2.1** (stable / GitHub Latest).
 ## Compatibility and Validation
 
 - `dsh-better-sidebar@0.34.0` declares `engines.dsh >=0.3.0-rc.1`; on DSH 0.2.2-rc.5 DSH skips that bundle at boot (the package still installs; upgrade DSH or grant the exact-version exemption to enable it). `docs/compat-check.cjs` records it as a known-incompatibility warning and does not block the release gate.
-- `dsh-billion-context@1.0.2` declares no `engines.dsh` range (only Node ≥20); mounting on DSH 0.2.2-rc.5 was verified; `dsh-blender-plugin` uses the published 3.1.0-alpha.1.
+- `billion-context@0.1.219` declares no `engines.dsh` range (only Node ≥20); it ships its own `dsh.bundle.patch.yml` and mounting on DSH 0.2.2-rc.5 was verified; `dsh-blender-plugin` uses the published 3.1.0-alpha.1.
 - CI verifies every `vendor/` tarball's size/sha256 against the manifest and checks static metadata; this is not a runtime certification of each plugin.
 - The import flow was replayed against a temporary DSH_HOME with a cold store and `--offline`; `dsh --dump-config` exited 0.
 
