@@ -18,6 +18,7 @@ const officialBundles = new Set([
 const bundleSet = new Set(manifest.bundles || []);
 const expectedPlugins = [
   "dshmarket",
+  "dsh-flash-presets",
   "dsh-mobile-plugin",
   "dsh-better-sidebar",
   "billion-context",
@@ -98,8 +99,12 @@ function satisfies(version, range) {
 const COMPATIBILITY = {
   "dshmarket": {
     peers: {
-      "@deepseek-ai/dsh-settings": "^0.1.0-rc.7 || ^0.1.1-rc.2 || ^0.1.2-alpha.2 || ^0.2.0-rc.1 || ^0.2.1-alpha.3 || ^0.2.1-rc.1 || ^0.2.2-rc.1"
+      "@deepseek-ai/dsh-settings": "^0.1.0-rc.7 || ^0.1.1-rc.2 || ^0.1.2-alpha.2 || ^0.2.0-rc.1 || ^0.2.1-alpha.3 || ^0.2.1-rc.1 || ^0.2.2-rc.1 || ^0.2.3-alpha.1 || ^0.3.0-alpha.1"
     }
+  },
+  "dsh-flash-presets": {
+    engines: ">=0.2.1-rc.5",
+    note: "Upstream verified DSH 0.3.0-alpha.1 / 0.3.0-rc.1 / 0.3.0-rc.2 (docs/版本与兼容性.md); the layer inserts the lean-v3 and plan-mode presets and was mounted on 0.3.0-rc.4 in this profile."
   },
   "dsh-mobile-plugin": {
     peers: {
@@ -109,27 +114,26 @@ const COMPATIBILITY = {
   },
   "dsh-better-sidebar": {
     engines: ">=0.3.0-rc.1 <0.4.0",
-    knownIncompatibility:
-      "upstream requires DSH 0.3.0-rc.1+; on 0.2.2-rc.5 DSH skips this bundle at boot. " +
-      "The package still installs and can be enabled later (upgrade DSH or grant the exact-version exemption)."
+    note: "Upstream 0.35.1 requires DSH 0.3.0-rc.1+ and every @deepseek-ai peer is ^0.3.0-rc.1; mounted on 0.3.0-rc.4 in this profile."
   },
   "billion-context": {
-    note: "No engines.dsh declaration (only engines.node >=20); ships its own dsh.bundle.patch.yml, verified to mount on DSH 0.2.2-rc.5."
+    note: "No engines.dsh declaration (only engines.node >=20); ships its own dsh.bundle.patch.yml, mounted on DSH 0.3.0-rc.4 in this profile."
   },
   "dsh-windows-mcp": {
-    note: "No DSH engine/peer declaration; windows-mcp bridge row ships disabled until the in-app installer runs."
+    note: "No engines.dsh / peer declaration (engines.node >=22 only); 0.2.24 upstream never mentions 0.3.0, so this pack keeps the 0.2.22 line. Bridge row ships disabled until the in-app installer runs."
   },
   "dsh-whale-widget": {
-    note: "No DSH engine/peer declaration; client-only widget."
+    note: "No DSH engine/peer declaration; client-only widget. 0.4.3 upstream does not mention 0.3.0, so this pack keeps 0.4.2."
   },
   "dsh-context": {
-    engines: ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.1"
+    engines: ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.2"
   },
   "dsh-blender-plugin": {
-    note: "Peers target cordis/llm/tools rather than an engines.dsh range; compatibility unverified."
+    note: "No engines.dsh; peers are cordis >=4.0.0-rc <5 and dsh-llm/dsh-tools >=0.0.1-rc <2, whose strict semver prerelease rules do not formally admit 0.3.0-rc.4. Mounted on 0.3.0-rc.4 in this profile anyway (no 0.3.0-specific release exists upstream)."
   },
   "@nanmicoder/dsh-agent-teams": {
-    note: "Peers are wildcard (*); compatibility unverified by declaration."
+    engines: ">=0.1.2-alpha.2",
+    note: "Peers are wildcard (*); upstream 0.1.34 release notes / compatibility.json list DSH 0.3.0-rc.1 as a supported preview host."
   }
 };
 
@@ -141,7 +145,7 @@ const customBundles = (manifest.bundles || []).filter((name) => !officialBundles
 if (JSON.stringify(customBundles) !== JSON.stringify(expectedPlugins) ||
     JSON.stringify(Object.keys(dependencies)) !== JSON.stringify(expectedPlugins)) {
   failures++;
-  console.error("\n!! this profile must contain exactly the nine declared plugins in the expected order");
+  console.error("\n!! this profile must contain exactly the ten declared plugins in the expected order");
 }
 const missingDependencies = mountedBundles.filter((name) => !dependencies[name]);
 const extraDependencies = mountedNames.filter((name) => !bundleSet.has(name));

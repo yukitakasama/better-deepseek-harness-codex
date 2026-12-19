@@ -3,44 +3,62 @@
 [English](README.en.md) | 简体中文
 
 面向 **Coding 用户**的 DeepSeek Harness 整合包，向 Codex 的风格与功能看齐。
-基座 **DSH 0.2.2-rc.5**，当前版本 **3.2.1**（正式版 / GitHub Latest）。
+基座 **DSH 0.3.0-rc.4**，当前版本 **3.3.0**（正式版 / GitHub Latest）。
 
 > 整合包标识 `better-deepseek-harness-codex`（仓库名 / `.dspack` 前缀 / profile 名）。
 > 社区整合包，非 DeepSeek 官方产品。
 
-## 3.2.1
+## 3.3.0
 
-- **完全离线**：9 个插件全部以自包含 tarball 随 `.dspack` 发放。每个插件的运行依赖（`node_modules`）已打进它自己的 tarball，包内 `dependencies` 为空；导入时启动器走 `vendor/` → `.dspack-sources` → `file:` 链路，`pnpm install` 只做本地链接，不访问 npm registry，也不访问 GitHub（冷 pnpm store + `--offline` 实测 9/9）。
+- **基座升级**：DSH `0.2.2-rc.5` → `0.3.0-rc.4`（0.3.0 线当前最新 RC，npm `latest` 标签）。
+- **插件更新 5 个**：`dshmarket` 1.88.1 → 1.88.5、`dsh-mobile-plugin` 0.5.183 → 0.5.204、`dsh-better-sidebar` 0.34.0 → 0.35.1、`dsh-context` 0.94.1 → 0.97.0、`@nanmicoder/dsh-agent-teams` 0.1.33 → 0.1.34。
+- **新增预设插件**：`dsh-flash-presets` `0.4.2`（精简预设 lean-v3 / lean-v3 balance + 计划模式，降低 Flash 的 token 消耗），插件总数 9 → 10。
+- **关于 deepPTC 与 DSHOPS**：本整合包 v3.2.x 的正式清单里从未包含 `dsh-deep-ptc-mode`（deepPTC）或 `dsh-ops`（只有历史变更日志提到过它们），因此无需删包；v3.3.0 用 `dsh-flash-presets` 顶替「预设 / 工具增强」这一位置。
+- **完全离线**：10 个插件全部以自包含 tarball 随 `.dspack` 发放。每个插件的运行依赖（`node_modules`）已打进它自己的 tarball，包内 `dependencies` 为空；导入时启动器走 `vendor/` → `.dspack-sources` → `file:` 链路，`pnpm install` 只做本地链接，不访问 npm registry，也不访问 GitHub。
 - **容器与清单**：`.dspack` v4 + `manifestVersion: 6`，使用启动器的 `vendored{}` 内嵌通道。
-- **新增 8 个插件**（连同保留的 `dshmarket` 共 9 个），版本与来源见下表。
-- **替换压缩插件**：`dsh-compaction-weave` 实际使用效果不佳，本版已移除，压缩改用 [`ranxianglei/billion-context`](https://github.com/ranxianglei/billion-context) `0.1.219`（DSH 原生 bundle）。
-- 包体约 60 MB，主要来自 mobile 的多平台二进制、billion-context 的图像处理依赖，以及 better-sidebar 与 whale 的界面资源。
-- 安装前提：**DSH 0.2.2-rc.5 必须已由启动器安装**；导入整合包本身不再联网。
+- 包体约 64 MB，主要来自 mobile 的多平台二进制、billion-context 的图像处理依赖，以及 better-sidebar 与 whale 的界面资源。
+- 安装前提：**DSH 0.3.0-rc.4 必须已由启动器安装**；导入整合包本身不再联网。
 
-## 本版本插件（9 个）
+## 本版本插件（10 个）
 
 | 插件 | 版本 | 作用 |
 |---|---|---|
-| `dshmarket` | 1.88.1 | DSH 内插件市场：浏览、搜索、安装社区插件 |
-| `dsh-mobile-plugin` | 0.5.183 | 手机远程操控 DSH：iOS/Android 客户端、局域网配对、headless 宿主 |
-| `dsh-better-sidebar` | 0.34.0 | 开放侧边栏底座：文件编辑、终端、Git、侧边对话、子代理页面 |
+| `dshmarket` | 1.88.5 | DSH 内插件市场：浏览、搜索、安装社区插件 |
+| `dsh-flash-presets` | 0.4.2 | 精简预设 lean-v3 / balance + 计划模式：降低 Flash 的 token 消耗，自带 Windows `fl-bash` |
+| `dsh-mobile-plugin` | 0.5.204 | 手机远程操控 DSH：iOS/Android 客户端、局域网配对、headless 宿主 |
+| `dsh-better-sidebar` | 0.35.1 | 开放侧边栏底座：文件编辑、终端、Git、侧边对话、子代理页面 |
 | `billion-context` | 0.1.219 | 上下文压缩：小窗口、省 token、支持超长会话（ranxianglei/billion-context） |
 | `dsh-windows-mcp` | 0.2.22 | Windows 桌面自动化：内置 MCP 客户端桥接 Windows-MCP |
 | `dsh-whale-widget` | 0.4.2 | 界面右下角的 DeepSeek 余额鲸鱼挂件 |
-| `dsh-context` | 0.94.1 | 上下文洞察：组成、演进与多 Agent 协作 |
+| `dsh-context` | 0.97.0 | 上下文洞察：组成、演进与多 Agent 协作 |
 | `dsh-blender-plugin` | 3.1.0-alpha.1 | Blender 直连：15 个模型工具驱动 GUI / 无头 Blender |
-| `@nanmicoder/dsh-agent-teams` | 0.1.33 | Agent Teams 多智能体协作：任务分配、并行执行、团队通信 |
+| `@nanmicoder/dsh-agent-teams` | 0.1.34 | Agent Teams 多智能体协作：任务分配、并行执行、团队通信 |
 
 ## 兼容性与验证状态
 
-- `dsh-better-sidebar@0.34.0` 声明 `engines.dsh >=0.3.0-rc.1`：在 DSH 0.2.2-rc.5 上会被 DSH 在启动时跳过（包仍正常安装；升级 DSH 或授予 exact-version 豁免后可启用）。`docs/compat-check.cjs` 将其记录为“已知不兼容”警告，不阻断发布门禁。
-- `billion-context@0.1.219` 未声明 `engines.dsh` 范围（仅要求 Node ≥20），自带 `dsh.bundle.patch.yml`，已在 DSH 0.2.2-rc.5 上通过挂载验证；`dsh-blender-plugin` 使用已发布的 3.1.0-alpha.1。
+**明确声明支持 0.3.0 线（已升级）**
+
+- `dsh-better-sidebar@0.35.1`：`engines.dsh >=0.3.0-rc.1 <0.4.0`，全部 `@deepseek-ai/dsh-*` peer 为 `^0.3.0-rc.1`；上一版在 0.2.2-rc.5 上会被启动时跳过的问题，本版随基座升级消失。
+- `dsh-context@0.97.0`：`engines.dsh` 含 `>=0.3.0-rc.2`，`dsh.compatibility.dshReleases` 标注 `0.3.0-rc.2+` 为 compatible。
+- `dsh-mobile-plugin@0.5.204`、`dshmarket@1.88.5`：peer 范围追加 `^0.3.0-alpha.1` / `^0.3.0-0`。
+- `dsh-flash-presets@0.4.2`：上游 `docs/版本与兼容性.md` 记录 0.3.0-alpha.1 / 0.3.0-rc.1 / 0.3.0-rc.2 均已验证。
+- `@nanmicoder/dsh-agent-teams@0.1.34`：上游 `compatibility.json` 把 `0.3.0-rc.1` 列为 preview host（推荐宿主仍是 0.2.2-rc.5）。
+
+**上游没有 0.3.0 适配版本、故保留当前版本（需知悉）**
+
+- `dsh-windows-mcp@0.2.22`：npm 上最新是 0.2.24，但 changelog 只提到新增 `windows_computer_use` 子代理与侧边栏面板，没有任何 0.3.0 适配说明，也没有 `engines.dsh` / peer 声明；保留 0.2.22，实测可在 0.3.0-rc.4 上挂载。
+- `dsh-whale-widget@0.4.2`：npm 最新 0.4.3 未提 0.3.0（纯客户端挂件，无 engine/peer 声明）；保留 0.4.2，实测可挂载。
+- `dsh-blender-plugin@3.1.0-alpha.1`：已是 npm 上最新（latest 标签仍是 3.0.6），无 `engines.dsh`；peer 为 cordis `>=4.0.0-rc <5` 与 dsh-llm/dsh-tools `>=0.0.1-rc <2`，按严格 semver 的 prerelease 规则并不覆盖 `0.3.0-rc.4`，但实测可挂载。
+- `billion-context@0.1.219`：已是 npm latest，无 `engines.dsh`（仅 Node ≥20），自带 `dsh.bundle.patch.yml`，实测可在 0.3.0-rc.4 上挂载。
+
+**验证**
+
+- 全部 12 层 bundle 在 DSH 0.3.0-rc.4 上 `--dump-config` 组合成功（247 条配置项，退出码 0），并实际启动 web 宿主（`GET /` 返回 HTTP 200）。
 - CI 校验 `vendor/` 中每个 tarball 的 size/sha256 与 manifest 声明一致，并检查静态元数据；这不等于逐个插件的运行时认证。
-- 导入流程在临时 DSH_HOME 上以冷 store + `--offline` 复演通过，`dsh --dump-config` 退出码 0。
 
 ## 安装
 
-需要 **DSH 0.2.2-rc.5**（本包 `dshVersion` 精确锁定该版本）。运行 DSH 0.2.2-rc.5 还需要 Node `>=24.9.0`。
+需要 **DSH 0.3.0-rc.4**（本包 `dshVersion` 精确锁定该版本）。运行 DSH 0.3.0-rc.4 还需要 Node `^24.22.3 || >=26.13.1`。
 
 ```bash
 dsh --profile better-deepseek-harness-codex
@@ -53,12 +71,12 @@ dsh --profile better-deepseek-harness-codex
 ## 在线版（非离线）
 
 除本页描述的离线包外，仓库还提供**在线版**源文件（[`online/`](online/README.md)）：`.dspack` 遵循
-PackForge 现行规范（manifest v5 / `.dspack` v3），包体约 3 KB，只记录 9 个插件的精确版本与来源，
+PackForge 现行规范（manifest v5 / `.dspack` v3），包体约 3 KB，只记录 10 个插件的精确版本与来源，
 导入时由启动器从 npm registry 自动下载。
 
 ```bash
 python3 scripts/build-dspack-online.py . dist
-# dist/better-deepseek-harness-codex-3.2.1-online.dspack
+# dist/better-deepseek-harness-codex-3.3.0-online.dspack
 ```
 
 - 与离线版插件版本完全一致；不内嵌 `vendor/`，不访问 GitHub。

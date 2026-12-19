@@ -3,44 +3,62 @@
 简体中文 | English
 
 A DeepSeek Harness modpack for **Coding users**, aligned with the style and features of Codex.
-Built on **DSH 0.2.2-rc.5**, current version **3.2.1** (stable / GitHub Latest).
+Built on **DSH 0.3.0-rc.4**, current version **3.3.0** (stable / GitHub Latest).
 
 > Modpack identifier: `better-deepseek-harness-codex` (repo name / `.dspack` prefix / profile name).
 > Community modpack — not an official DeepSeek product.
 
-## 3.2.1
+## 3.3.0
 
-- **Fully offline**: all nine plugins ship as self-contained tarballs inside the `.dspack`. Each plugin's runtime dependencies (`node_modules`) are bundled inside its own tarball and the pack's `dependencies` are empty; the launcher goes through `vendor/` → `.dspack-sources` → `file:`, so `pnpm install` only links local files and never touches the npm registry or GitHub (verified with a cold pnpm store and `--offline`, 9/9).
+- **Base upgrade**: DSH `0.2.2-rc.5` → `0.3.0-rc.4` (the newest RC on the 0.3.0 line, npm `latest`).
+- **Five plugins updated**: `dshmarket` 1.88.1 → 1.88.5, `dsh-mobile-plugin` 0.5.183 → 0.5.204, `dsh-better-sidebar` 0.34.0 → 0.35.1, `dsh-context` 0.94.1 → 0.97.0, `@nanmicoder/dsh-agent-teams` 0.1.33 → 0.1.34.
+- **New preset plugin**: `dsh-flash-presets` `0.4.2` (lean-v3 / lean-v3 balance presets plus plan mode, cutting Flash token usage), taking the pack from 9 to 10 plugins.
+- **About deepPTC and DSHOPS**: no v3.2.x manifest of this pack ever contained `dsh-deep-ptc-mode` (deepPTC) or `dsh-ops` (only the historical changelog mentions them), so there was nothing to delete; 3.3.0 fills the preset/tooling slot with `dsh-flash-presets`.
+- **Fully offline**: all ten plugins ship as self-contained tarballs inside the `.dspack`. Each plugin's runtime dependencies (`node_modules`) are bundled inside its own tarball and the pack's `dependencies` are empty; the launcher goes through `vendor/` → `.dspack-sources` → `file:`, so `pnpm install` only links local files and never touches the npm registry or GitHub.
 - **Container and manifest**: `.dspack` v4 with `manifestVersion: 6`, using the launcher's `vendored{}` path.
-- **Adds eight plugins** (nine mounted in total including `dshmarket`); versions are listed below.
-- **Replaced the compaction plugin**: `dsh-compaction-weave` did not work well in real use, so it is removed and compaction now uses [`ranxianglei/billion-context`](https://github.com/ranxianglei/billion-context) `0.1.219` (native DSH bundle).
-- The package is about 60 MB, dominated by the mobile plugin's multi-platform binaries, billion-context's image-processing dependencies, and the better-sidebar / whale assets.
-- Prerequisite: **DSH 0.2.2-rc.5 must already be installed by the launcher**; importing the pack itself needs no network.
+- The package is about 64 MB, dominated by the mobile plugin's multi-platform binaries, billion-context's image-processing dependencies, and the better-sidebar / whale assets.
+- Prerequisite: **DSH 0.3.0-rc.4 must already be installed by the launcher**; importing the pack itself needs no network.
 
-## Plugins In This Version (9)
+## Plugins In This Version (10)
 
 | Plugin | Version | Purpose |
 |---|---|---|
-| `dshmarket` | 1.88.1 | In-DSH plugin marketplace: browse, search and install community plugins |
-| `dsh-mobile-plugin` | 0.5.183 | Remote control DSH from phones: iOS/Android client, LAN pairing, headless host |
-| `dsh-better-sidebar` | 0.34.0 | Open sidebar foundation: file editing, terminal, Git, side chat, sub-agent pages |
+| `dshmarket` | 1.88.5 | In-DSH plugin marketplace: browse, search and install community plugins |
+| `dsh-flash-presets` | 0.4.2 | Lean presets (lean-v3 / balance) plus plan mode: lowers Flash token usage, ships a Windows `fl-bash` |
+| `dsh-mobile-plugin` | 0.5.204 | Remote control DSH from phones: iOS/Android client, LAN pairing, headless host |
+| `dsh-better-sidebar` | 0.35.1 | Open sidebar foundation: file editing, terminal, Git, side chat, sub-agent pages |
 | `billion-context` | 0.1.219 | Context compression: small windows, fewer tokens, month-long sessions (ranxianglei/billion-context) |
 | `dsh-windows-mcp` | 0.2.22 | Windows desktop automation through the in-box MCP bridge to Windows-MCP |
 | `dsh-whale-widget` | 0.4.2 | DeepSeek balance whale widget in the lower-right corner |
-| `dsh-context` | 0.94.1 | Context insight: composition, evolution and multi-agent collaboration |
+| `dsh-context` | 0.97.0 | Context insight: composition, evolution and multi-agent collaboration |
 | `dsh-blender-plugin` | 3.1.0-alpha.1 | Blender bridge: 15 model tools driving GUI / headless Blender |
-| `@nanmicoder/dsh-agent-teams` | 0.1.33 | Agent Teams multi-agent collaboration: task assignment, parallel runs, team comms |
+| `@nanmicoder/dsh-agent-teams` | 0.1.34 | Agent Teams multi-agent collaboration: task assignment, parallel runs, team comms |
 
 ## Compatibility and Validation
 
-- `dsh-better-sidebar@0.34.0` declares `engines.dsh >=0.3.0-rc.1`; on DSH 0.2.2-rc.5 DSH skips that bundle at boot (the package still installs; upgrade DSH or grant the exact-version exemption to enable it). `docs/compat-check.cjs` records it as a known-incompatibility warning and does not block the release gate.
-- `billion-context@0.1.219` declares no `engines.dsh` range (only Node ≥20); it ships its own `dsh.bundle.patch.yml` and mounting on DSH 0.2.2-rc.5 was verified; `dsh-blender-plugin` uses the published 3.1.0-alpha.1.
+**Upgraded — upstream declares the 0.3.0 line**
+
+- `dsh-better-sidebar@0.35.1`: `engines.dsh >=0.3.0-rc.1 <0.4.0` and every `@deepseek-ai/dsh-*` peer is `^0.3.0-rc.1`; the previous boot-skip on 0.2.2-rc.5 disappears with the base upgrade.
+- `dsh-context@0.97.0`: `engines.dsh` includes `>=0.3.0-rc.2` and `dsh.compatibility.dshReleases` marks `0.3.0-rc.2+` as compatible.
+- `dsh-mobile-plugin@0.5.204` and `dshmarket@1.88.5`: peer ranges now include `^0.3.0-alpha.1` / `^0.3.0-0`.
+- `dsh-flash-presets@0.4.2`: upstream `docs/版本与兼容性.md` records DSH 0.3.0-alpha.1 / 0.3.0-rc.1 / 0.3.0-rc.2 as verified.
+- `@nanmicoder/dsh-agent-teams@0.1.34`: upstream `compatibility.json` lists `0.3.0-rc.1` as a preview host (the recommended host is still 0.2.2-rc.5).
+
+**Kept at the current version — upstream publishes no 0.3.0 adaptation**
+
+- `dsh-windows-mcp@0.2.22`: npm's newest is 0.2.24, but its changelog only adds the `windows_computer_use` subagent and a sidebar panel; nothing mentions 0.3.0 and there is no `engines.dsh`/peer declaration. 0.2.22 is kept and mounts on 0.3.0-rc.4 in practice.
+- `dsh-whale-widget@0.4.2`: newest on npm is 0.4.3 with no 0.3.0 statement (client-only widget, no engine/peer declaration); 0.4.2 is kept and mounts in practice.
+- `dsh-blender-plugin@3.1.0-alpha.1`: already the newest published (the `latest` tag is still 3.0.6) and has no `engines.dsh`; its peers are cordis `>=4.0.0-rc <5` and dsh-llm/dsh-tools `>=0.0.1-rc <2`, which under strict semver prerelease rules do not admit `0.3.0-rc.4`, yet it mounts in practice.
+- `billion-context@0.1.219`: already npm latest, no `engines.dsh` (Node ≥20 only), ships its own `dsh.bundle.patch.yml`, mounts on 0.3.0-rc.4 in practice.
+
+**Verification**
+
+- All 12 bundle layers compose on DSH 0.3.0-rc.4 via `--dump-config` (247 entries, exit code 0), and the web host actually boots (`GET /` returns HTTP 200).
 - CI verifies every `vendor/` tarball's size/sha256 against the manifest and checks static metadata; this is not a runtime certification of each plugin.
-- The import flow was replayed against a temporary DSH_HOME with a cold store and `--offline`; `dsh --dump-config` exited 0.
 
 ## Install
 
-Requires **DSH 0.2.2-rc.5** (this pack pins that version exactly). Running DSH 0.2.2-rc.5 also needs Node `>=24.9.0`.
+Requires **DSH 0.3.0-rc.4** (this pack pins that version exactly). Running DSH 0.3.0-rc.4 also needs Node `^24.22.3 || >=26.13.1`.
 
 ```bash
 dsh --profile better-deepseek-harness-codex
@@ -54,12 +72,12 @@ Or import the `.dspack` from a local file in the DSH launcher (the import itself
 
 Besides the offline pack described above, the repository also carries an **online** source
 tree ([`online/`](online/README.md)). Its `.dspack` follows the current PackForge contract
-(manifest v5 / `.dspack` v3), is about 3 KB, and records only the nine plugins' exact versions
+(manifest v5 / `.dspack` v3), is about 3 KB, and records only the ten plugins' exact versions
 and sources; the launcher downloads them from the npm registry on import.
 
 ```bash
 python3 scripts/build-dspack-online.py . dist
-# dist/better-deepseek-harness-codex-3.2.1-online.dspack
+# dist/better-deepseek-harness-codex-3.3.0-online.dspack
 ```
 
 - Same plugin versions as the offline pack; no embedded `vendor/`, no GitHub access.
