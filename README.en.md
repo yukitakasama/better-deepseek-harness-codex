@@ -3,7 +3,7 @@
 简体中文 | English
 
 A DeepSeek Harness modpack for **Coding users**, aligned with the style and features of Codex.
-Built on **DSH 0.3.0-rc.4**, current version **3.3.1** (stable channel; no GitHub Release created yet).
+Built on **DSH 0.3.0-rc.4**, current version **3.3.1** (stable / GitHub Latest).
 
 > Modpack identifier: `better-deepseek-harness-codex` (repo name / `.dspack` prefix / profile name).
 > Community modpack — not an official DeepSeek product.
@@ -14,7 +14,7 @@ Built on **DSH 0.3.0-rc.4**, current version **3.3.1** (stable channel; no GitHu
 - **What it does and prerequisite**: `dsh-rea` is a configuration-only bundle that connects the local REA (Reverse Engineer Anything) stdio MCP server through `@deepseek-ai/dsh-mcp-client`, exposing `mcp__rea__*` tools and the `reverse-engineer-anything` skill; it inserts the enabled `rea-mcp` row and the disabled WSL `rea-linux` row. This pack embeds only the bridge configuration, not the REA engine: the first enablement prefers `~/.rea/dsh/agents/6.9.0`, otherwise falls back to fetching `rea-agents@6.9.0` via `npx -y rea-agents@6.9.0 mcp` with network; upstream `scripts/setup-rea-tools.ps1` / `.sh` can preinstall it locally. "Offline" therefore covers `.dspack` import and self-contained plugin dependencies; offline REA use requires preprovisioning the engine.
 - **Offline packaging and compatibility**: `dsh-rea-1.6.1.tgz` (39,978 bytes, no runtime dependencies) ships in `vendor/` and all 11 plugins are self-contained; the built pack measures 63,909,883 bytes (about 64 MB), `.dspack` v4 with manifest v6. `engines.dsh >=0.2.1-rc.2` admits 0.3.0-rc.4, though upstream compatibility audits stop at `0.2.2-rc.1`; runtime compatibility evaluation and isolated DSH CLI composition both passed here (see Verification below).
 - **Online edition unchanged**: it stays at 3.3.0 (ten npm plugins); the GitHub-only `dsh-rea` added in 3.3.1 is not included online.
-- **Release status**: stable channel, no GitHub Release created yet.
+- **Release status**: stable channel, released by the repository Release workflow as [GitHub Release v3.3.1 (Latest)](https://github.com/yukitakasama/better-deepseek-harness-codex/releases/tag/v3.3.1).
 
 ## 3.3.0
 

@@ -3,7 +3,7 @@
 [English](README.en.md) | 简体中文
 
 面向 **Coding 用户**的 DeepSeek Harness 整合包，向 Codex 的风格与功能看齐。
-基座 **DSH 0.3.0-rc.4**，当前版本 **3.3.1**（正式版通道，尚未创建 GitHub Release）。
+基座 **DSH 0.3.0-rc.4**，当前版本 **3.3.1**（正式版 / GitHub Latest）。
 
 > 整合包标识 `better-deepseek-harness-codex`（仓库名 / `.dspack` 前缀 / profile 名）。
 > 社区整合包，非 DeepSeek 官方产品。
@@ -14,7 +14,7 @@
 - **作用与使用前提**：`dsh-rea` 是 configuration-only bundle，通过 `@deepseek-ai/dsh-mcp-client` 接入本地 REA（Reverse Engineer Anything）stdio MCP 服务器，提供 `mcp__rea__*` 工具与 `reverse-engineer-anything` 技能；会插入默认启用的 `rea-mcp` 与默认禁用的 WSL 行 `rea-linux`。本包只内嵌桥接配置，不含 REA 引擎：首次启用优先读取 `~/.rea/dsh/agents/6.9.0`，否则经 `npx -y rea-agents@6.9.0 mcp` 联网获取；可用上游 `scripts/setup-rea-tools.ps1` / `.sh` 预先本地安装。因此“离线”指 `.dspack` 导入及插件依赖自包含，REA 引擎离线使用前需先预装。
 - **离线打包与兼容性**：`dsh-rea-1.6.1.tgz`（39,978 字节，无运行时依赖）已随包打入 `vendor/`，11 个插件全部自包含；实测离线包 63,909,883 字节（约 64 MB），`.dspack` v4 + manifest v6。`engines.dsh >=0.2.1-rc.2` 覆盖 0.3.0-rc.4，但上游兼容审计只到 `0.2.2-rc.1`；本环境运行时兼容性求值与隔离 DSH CLI 组合验证通过（见下方验证章节）。
 - **在线版不变**：在线版仍为 3.3.0（10 个 npm 插件），3.3.1 新增的 GitHub-only `dsh-rea` 不在在线版中。
-- **发布状态**：正式版通道，尚未创建 GitHub Release。
+- **发布状态**：正式版通道，由仓库 Release 工作流发布为 [GitHub Release v3.3.1（Latest）](https://github.com/yukitakasama/better-deepseek-harness-codex/releases/tag/v3.3.1)。
 
 ## 3.3.0
 

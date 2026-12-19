@@ -1,6 +1,6 @@
 # v3.3.1
 
-**正式版通道（尚未创建 GitHub Release）｜离线整合包｜基座 DSH 0.3.0-rc.4**
+**正式版 / GitHub Latest｜离线整合包｜基座 DSH 0.3.0-rc.4**
 
 ## 中文
 
@@ -11,7 +11,7 @@
 - **REA 引擎前提**：首次启用时，启动器优先使用本地已预装的 `~/.rea/dsh/agents/6.9.0`；若不存在则回退到 `npx -y rea-agents@6.9.0 mcp`，需要联网。可用上游 `scripts/setup-rea-tools.ps1` / `scripts/setup-rea-tools.sh` 预先准备固定版本引擎与 Node 运行时；因此“离线”指 `.dspack` 导入与插件依赖自包含，不等于 REA 的逆向分析引擎离线可用。本次发布验证只做安装/配置组合，没有启动或下载 REA 引擎。
 - **兼容性**：`package.json` 的 `engines.dsh` 为 `>=0.2.1-rc.2`，覆盖基座 `0.3.0-rc.4`；`@deepseek-ai/dsh-mcp-client` 为 `>=0.2.1-rc.2` 的可选 peer。上游 `docs/COMPAT-VERSIONS.md` 仅审计到 `0.2.2-rc.1`，没有对 0.3.0 线的上游兼容声明；本环境实测运行时 `evaluatePluginCompatibility` 对该 tarball 的 `package.json` 返回 `undefined`（无未满足要求），`node docs/compat-check.cjs` 为 11 个插件、0 失败、0 已知不兼容警告。
 - **离线包与验证**：11 个插件全部为自包含 vendored tarball；`dsh-rea-1.6.1.tgz` 为 39,978 字节、SHA-256 `3dfede63d7b83158501fdd0ad5fdd05d3054ad2dd7a9673941d641ea578008c5`，无运行时依赖（`npm install --offline` 安装成功）。构建 `better-deepseek-harness-codex-3.3.1.dspack` 实测 63,909,883 字节（约 64 MB / 61 MiB），SHA-256 `b578c0f2e7cd7c408a2d9d4f00f114293c0ab50982f591e920491b550f6d54b9`，sidecar 为 64 字节无换行且一致；容器为 `.dspack` v4 + manifest v6。隔离临时 `DSH_HOME` 中，用 DSH 0.3.0-rc.4 CLI 将 11 个 vendor tarball 以本地 `file:` 离线安装成功（退出码 0），按清单的 13 层 bundle 顺序执行 `--dump-config` 退出码 0、组合出 249 条配置项，包含 `rea-mcp` 和 `rea-linux`。在线版回归构建仍成功产出 `better-deepseek-harness-codex-3.3.0-online.dspack`（2,580 字节，10 个 npm 插件，无 vendored）。
-- **发布状态**：本版走正式版通道（不列入 `docs/prerelease-versions.txt`），仅完成仓库本地提交，未创建 tag、GitHub Release 或触发发布流程。
+- **发布状态**：本版走正式版通道（不列入 `docs/prerelease-versions.txt`），由仓库 Release 工作流构建并发布为 [GitHub Release v3.3.1（Latest）](https://github.com/yukitakasama/better-deepseek-harness-codex/releases/tag/v3.3.1)，附带 `better-deepseek-harness-codex-3.3.1.dspack` 与 `.sha256` sidecar。
 
 ## English
 
@@ -22,4 +22,4 @@ This release adds `dsh-rea@1.6.1` to the offline modpack, raising the plugin cou
 - **REA engine prerequisite**: on first enablement the launcher prefers an already provisioned `~/.rea/dsh/agents/6.9.0`, otherwise falls back to `npx -y rea-agents@6.9.0 mcp`, which needs network access. Upstream `scripts/setup-rea-tools.ps1` / `scripts/setup-rea-tools.sh` can preinstall the pinned engine and a Node runtime. "Offline" therefore describes `.dspack` import and self-contained plugin dependencies, not an offline reverse-engineering engine. This release verified installation/config composition only and did not start or download the REA engine.
 - **Compatibility**: `package.json` declares `engines.dsh >=0.2.1-rc.2`, which admits the `0.3.0-rc.4` base, with `@deepseek-ai/dsh-mcp-client >=0.2.1-rc.2` as an optional peer. Upstream `docs/COMPAT-VERSIONS.md` only audits through `0.2.2-rc.1` and makes no 0.3.0-line claim. In this environment the runtime `evaluatePluginCompatibility` returned `undefined` (no unmet requirements) for the tarball `package.json`, and `node docs/compat-check.cjs` reported 11 plugins, 0 failures, 0 known-incompatibility warnings.
 - **Offline package and verification**: all 11 plugins ship as self-contained vendored tarballs. `dsh-rea-1.6.1.tgz` is 39,978 bytes with SHA-256 `3dfede63d7b83158501fdd0ad5fdd05d3054ad2dd7a9673941d641ea578008c5` and no runtime dependencies (`npm install --offline` succeeded). The built `better-deepseek-harness-codex-3.3.1.dspack` measures 63,909,883 bytes (about 64 MB / 61 MiB), SHA-256 `b578c0f2e7cd7c408a2d9d4f00f114293c0ab50982f591e920491b550f6d54b9`, with a matching 64-byte newline-free sidecar; the container is `.dspack` v4 with manifest v6. In an isolated temporary `DSH_HOME`, the DSH 0.3.0-rc.4 CLI installed all 11 vendor tarballs from local `file:` specs offline (exit 0), and `--dump-config` with the manifest 13-bundle order exited 0 with 249 composed config entries including `rea-mcp` and `rea-linux`. An online regression build still produced `better-deepseek-harness-codex-3.3.0-online.dspack` (2,580 bytes, 10 npm plugins, no vendored files).
-- **Release status**: this version uses the stable channel (not listed in `docs/prerelease-versions.txt`) and is committed locally only; no tag, GitHub Release or publishing workflow was created or triggered.
+- **Release status**: this version uses the stable channel (not listed in `docs/prerelease-versions.txt`) and is built and published by the repository Release workflow as [GitHub Release v3.3.1 (Latest)](https://github.com/yukitakasama/better-deepseek-harness-codex/releases/tag/v3.3.1), with `better-deepseek-harness-codex-3.3.1.dspack` and its `.sha256` sidecar.
