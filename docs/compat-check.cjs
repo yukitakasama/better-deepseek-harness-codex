@@ -26,7 +26,8 @@ const expectedPlugins = [
   "dsh-whale-widget",
   "dsh-context",
   "dsh-blender-plugin",
-  "@nanmicoder/dsh-agent-teams"
+  "@nanmicoder/dsh-agent-teams",
+  "dsh-rea"
 ];
 
 if (!HOST) {
@@ -134,6 +135,10 @@ const COMPATIBILITY = {
   "@nanmicoder/dsh-agent-teams": {
     engines: ">=0.1.2-alpha.2",
     note: "Peers are wildcard (*); upstream 0.1.34 release notes / compatibility.json list DSH 0.3.0-rc.1 as a supported preview host."
+  },
+  "dsh-rea": {
+    engines: ">=0.2.1-rc.2",
+    note: "GitHub-only config-only bundle Fanqi89/dsh-rea pinned at commit f0af7f9bec0d27880b678e116f00889a73c4d4d4; engines.dsh >=0.2.1-rc.2 admits 0.3.0-rc.4. Upstream COMPAT-VERSIONS only audits through 0.2.2-rc.1, so hosts claim rests on isolated runtime validation rather than an upstream 0.3.0 declaration."
   }
 };
 
@@ -145,7 +150,7 @@ const customBundles = (manifest.bundles || []).filter((name) => !officialBundles
 if (JSON.stringify(customBundles) !== JSON.stringify(expectedPlugins) ||
     JSON.stringify(Object.keys(dependencies)) !== JSON.stringify(expectedPlugins)) {
   failures++;
-  console.error("\n!! this profile must contain exactly the ten declared plugins in the expected order");
+  console.error("\n!! this profile must contain exactly the declared plugins in the expected order");
 }
 const missingDependencies = mountedBundles.filter((name) => !dependencies[name]);
 const extraDependencies = mountedNames.filter((name) => !bundleSet.has(name));

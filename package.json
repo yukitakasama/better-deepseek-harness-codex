@@ -11,7 +11,8 @@
     "dsh-whale-widget": "0.4.2",
     "dsh-context": "0.97.0",
     "dsh-blender-plugin": "3.1.0-alpha.1",
-    "@nanmicoder/dsh-agent-teams": "0.1.34"
+    "@nanmicoder/dsh-agent-teams": "0.1.34",
+    "dsh-rea": "1.6.1"
   },
   "dsh": {
     "profile": {
@@ -27,7 +28,8 @@
         "dsh-whale-widget",
         "dsh-context",
         "dsh-blender-plugin",
-        "@nanmicoder/dsh-agent-teams"
+        "@nanmicoder/dsh-agent-teams",
+        "dsh-rea"
       ]
     }
   }
