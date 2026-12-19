@@ -108,3 +108,91 @@ jobs:
           print(f"validated {dspack} ({len(entries)} entries, {len(vendored)} vendored)")
           print(f"sha256 {digest}")
           PY
+      - name: Build online package in a clean output directory
+        run: |
+          ONLINE_DIR="$RUNNER_TEMP/dspack-online"
+          python3 scripts/build-dspack-online.py . "$ONLINE_DIR"
+          echo "ONLINE_DSPACK_DIR=$ONLINE_DIR" >> "$GITHUB_ENV"
+      - name: Inspect online package metadata and checksum
+        run: |
+          python3 - "$ONLINE_DSPACK_DIR" <<'PY'
+          import hashlib
+          import json
+          import re
+          import sys
+          import zipfile
+          from pathlib import Path
+
+          out_dir = Path(sys.argv[1])
+          root_manifest = json.loads(Path("manifest.json").read_text(encoding="utf-8"))
+          source_dir = Path("online")
+          online_manifest = json.loads((source_dir / "manifest.json").read_text(encoding="utf-8"))
+          if online_manifest.get("name") != root_manifest.get("name") or online_manifest.get("version") != root_manifest.get("version"):
+              raise SystemExit("online manifest name/version differs from repository manifest")
+          if online_manifest.get("manifestVersion") != 5 or online_manifest.get("type") != "profile":
+              raise SystemExit("online manifest must be manifest v5 of type profile")
+          name = f"{online_manifest['name']}-{online_manifest['version']}-online.dspack"
+          dspack = out_dir / name
+          sidecar = out_dir / f"{name}.sha256"
+          if not dspack.is_file() or not sidecar.is_file():
+              raise SystemExit("online build did not produce both dspack and sha256 sidecar")
+          digest = hashlib.sha256(dspack.read_bytes()).hexdigest()
+          sidecar_bytes = sidecar.read_bytes()
+          if len(sidecar_bytes) != 64 or sidecar_bytes != digest.encode("ascii"):
+              raise SystemExit("online sidecar must be 64 newline-free bytes matching the dspack sha256")
+          required = {
+              "dspack.json",
+              "manifest.json",
+              "package.json",
+              "pnpm-workspace.yaml",
+              "overrides/cordis.patch.yml",
+          }
+          with zipfile.ZipFile(dspack) as archive:
+              names = archive.namelist()
+              entries = set(names)
+              if len(names) != len(entries) or entries != required:
+                  raise SystemExit(f"online dspack must contain exactly the five container entries, got {names}")
+              if json.loads(archive.read("dspack.json")) != {"format": "dspack", "version": 3}:
+                  raise SystemExit("unexpected online dspack format metadata")
+              for rel in ("manifest.json", "package.json", "pnpm-workspace.yaml", "overrides/cordis.patch.yml"):
+                  if archive.read(rel) != (source_dir / rel).read_bytes():
+                      raise SystemExit(f"packed online {rel} differs from the online source")
+              packed = json.loads(archive.read("manifest.json"))
+              packed_package = json.loads(archive.read("package.json"))
+          source_package = json.loads((source_dir / "package.json").read_text(encoding="utf-8"))
+          if packed_package != source_package:
+              raise SystemExit("packed online package.json differs from the online source")
+          if "vendored" in packed or "offline" in packed:
+              raise SystemExit("online manifest must not declare vendored/offline content")
+          dependencies = packed.get("dependencies")
+          if not isinstance(dependencies, dict) or len(dependencies) != 11:
+              raise SystemExit("online manifest must declare 11 plugin dependencies")
+          expected_pkg_deps = {}
+          npm_count = 0
+          git_count = 0
+          semver = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z][0-9A-Za-z.-]*)?$")
+          for coord, pin in dependencies.items():
+              if coord.startswith("github:"):
+                  if not re.fullmatch(r"github:[A-Za-z0-9-]+/[A-Za-z0-9._-]+", coord) or not re.fullmatch(r"[0-9a-f]{40}", pin):
+                      raise SystemExit(f"GitHub dependency must be coordinate + full commit: {coord}={pin}")
+                  package_name = coord.split("/", 1)[1]
+                  expected_pkg_deps[package_name] = f"{coord}#{pin}"
+                  git_count += 1
+              else:
+                  if not semver.fullmatch(pin):
+                      raise SystemExit(f"npm dependency is not an exact version: {coord}={pin}")
+                  expected_pkg_deps[coord] = pin
+                  npm_count += 1
+          if (npm_count, git_count) != (10, 1) or "dsh-rea" not in expected_pkg_deps:
+              raise SystemExit(f"expected ten npm plugins plus GitHub-pinned dsh-rea, got npm={npm_count} git={git_count}")
+          if packed_package.get("dependencies") != expected_pkg_deps:
+              raise SystemExit("online package.json dependencies do not equal the PackForge-derived coordinates")
+          bundles = packed.get("bundles")
+          plugins = [item for item in bundles if isinstance(item, str) and not item.startswith("@deepseek-ai/")]
+          if len(plugins) != len(set(plugins)) or sorted(plugins) != sorted(expected_pkg_deps):
+              raise SystemExit("online manifest bundles do not match the derived plugin package names")
+          if packed_package.get("dsh", {}).get("profile", {}).get("bundles") != bundles:
+              raise SystemExit("online package.json dsh.profile.bundles differs from manifest.bundles")
+          print(f"validated {dspack} ({len(names)} entries, {npm_count} npm + {git_count} GitHub pinned, {len(plugins)} plugins, {dspack.stat().st_size} bytes)")
+          print(f"sha256 {digest}")
+          PY

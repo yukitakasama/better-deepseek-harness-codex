@@ -12,9 +12,9 @@
 
 - **新增插件**：`dsh-rea@1.6.1`（仅在 GitHub 发布的 `Fanqi89/dsh-rea`，完整 commit 固定为 `f0af7f9bec0d27880b678e116f00889a73c4d4d4`，对应 `v1.6.1`；上游未发布 npm），插件总数 10 → 11。基座仍为 DSH `0.3.0-rc.4`，其余 10 个插件版本不变。
 - **作用与使用前提**：`dsh-rea` 是 configuration-only bundle，通过 `@deepseek-ai/dsh-mcp-client` 接入本地 REA（Reverse Engineer Anything）stdio MCP 服务器，提供 `mcp__rea__*` 工具与 `reverse-engineer-anything` 技能；会插入默认启用的 `rea-mcp` 与默认禁用的 WSL 行 `rea-linux`。本包只内嵌桥接配置，不含 REA 引擎：首次启用优先读取 `~/.rea/dsh/agents/6.9.0`，否则经 `npx -y rea-agents@6.9.0 mcp` 联网获取；可用上游 `scripts/setup-rea-tools.ps1` / `.sh` 预先本地安装。因此“离线”指 `.dspack` 导入及插件依赖自包含，REA 引擎离线使用前需先预装。
-- **离线打包与兼容性**：`dsh-rea-1.6.1.tgz`（39,978 字节，无运行时依赖）已随包打入 `vendor/`，11 个插件全部自包含；实测离线包 63,909,883 字节（约 64 MB），`.dspack` v4 + manifest v6。`engines.dsh >=0.2.1-rc.2` 覆盖 0.3.0-rc.4，但上游兼容审计只到 `0.2.2-rc.1`；本环境运行时兼容性求值与隔离 DSH CLI 组合验证通过（见下方验证章节）。
-- **在线版不变**：在线版仍为 3.3.0（10 个 npm 插件），3.3.1 新增的 GitHub-only `dsh-rea` 不在在线版中。
-- **发布状态**：正式版通道，由仓库 Release 工作流发布为 [GitHub Release v3.3.1（Latest）](https://github.com/yukitakasama/better-deepseek-harness-codex/releases/tag/v3.3.1)。
+- **打包与兼容性**：离线版将 `dsh-rea-1.6.1.tgz`（39,978 字节，无运行时依赖）打入 `vendor/`，11 个插件全部自包含；实测离线包 63,909,883 字节（约 64 MB），`.dspack` v4 + manifest v6。`engines.dsh >=0.2.1-rc.2` 覆盖 0.3.0-rc.4，但上游兼容审计只到 `0.2.2-rc.1`；本环境运行时兼容性求值与隔离 DSH CLI 组合验证通过（见下方验证章节）。
+- **在线版同步**：在线版也为 **3.3.1**（11 个插件：10 个 npm 精确版本 + 1 个 GitHub 固定 commit），`.dspack` v3 + manifest v5、无 `vendor/`，本地构建 2,853 字节（约 3 KB）。在线源用 `github:Fanqi89/dsh-rea` 坐标固定完整 commit，PackForge 映射为 `dsh-rea: github:Fanqi89/dsh-rea#<commit>`；导入时十插件从 npm 下载、`dsh-rea` 从 GitHub 拉取，因此需要同时能访问 npm 与 GitHub。REA 引擎本身仍不随包。
+- **发布状态**：正式版通道，由仓库 Release 工作流发布为 [GitHub Release v3.3.1（Latest）](https://github.com/yukitakasama/better-deepseek-harness-codex/releases/tag/v3.3.1)，随附离线与在线 `.dspack` 及各自 `.sha256`。
 
 ## 3.3.0
 
@@ -41,7 +41,7 @@
 | `dsh-context` | 0.97.0 | 上下文洞察：组成、演进与多 Agent 协作 |
 | `dsh-blender-plugin` | 3.1.0-alpha.1 | Blender 直连：15 个模型工具驱动 GUI / 无头 Blender |
 | `@nanmicoder/dsh-agent-teams` | 0.1.34 | Agent Teams 多智能体协作：任务分配、并行执行、团队通信 |
-| `dsh-rea` | 1.6.1 | REA（Reverse Engineer Anything）MCP 桥接：经 `dsh-mcp-client` 接入本地 REA，提供 `mcp__rea__*` 工具与 `reverse-engineer-anything` 技能（仅离线版；REA 引擎需首次启用前预装或联网获取） |
+| `dsh-rea` | 1.6.1 | REA（Reverse Engineer Anything）MCP 桥接：经 `dsh-mcp-client` 接入本地 REA，提供 `mcp__rea__*` 工具与 `reverse-engineer-anything` 技能（离线版内嵌 `vendor/` tarball；在线版从 GitHub 固定 commit 获取；REA 引擎需首次启用前预装或联网获取） |
 
 ## 兼容性与验证状态
 
@@ -52,7 +52,7 @@
 - `dsh-mobile-plugin@0.5.204`、`dshmarket@1.88.5`：peer 范围追加 `^0.3.0-alpha.1` / `^0.3.0-0`。
 - `dsh-flash-presets@0.4.2`：上游 `docs/版本与兼容性.md` 记录 0.3.0-alpha.1 / 0.3.0-rc.1 / 0.3.0-rc.2 均已验证。
 - `@nanmicoder/dsh-agent-teams@0.1.34`：上游 `compatibility.json` 把 `0.3.0-rc.1` 列为 preview host（推荐宿主仍是 0.2.2-rc.5）。
-- `dsh-rea@1.6.1`：`engines.dsh >=0.2.1-rc.2`（覆盖 0.3.0-rc.4），可选 peer `@deepseek-ai/dsh-mcp-client >=0.2.1-rc.2`；上游 `docs/COMPAT-VERSIONS.md` 只审计到 `0.2.2-rc.1`，没有 0.3.0 线的上游声明，本版以该 engine 范围及隔离实测纳入（运行时兼容性求值无未满足要求；13 层 `--dump-config` 成功并含 `rea-mcp`）。REA 引擎本身不随包提供。
+- `dsh-rea@1.6.1`：`engines.dsh >=0.2.1-rc.2`（覆盖 0.3.0-rc.4），可选 peer `@deepseek-ai/dsh-mcp-client >=0.2.1-rc.2`；上游 `docs/COMPAT-VERSIONS.md` 只审计到 `0.2.2-rc.1`，没有 0.3.0 线的上游声明，本版以该 engine 范围及隔离实测纳入（运行时兼容性求值无未满足要求；离线与在线隔离 profile 的 `--dump-config` 均成功并含 `rea-mcp`）。离线版内嵌 tarball，在线版以同一 GitHub commit 获取；REA 引擎本身不随包提供。
 
 **上游没有 0.3.0 适配版本、故保留当前版本（需知悉）**
 
@@ -65,7 +65,9 @@
 
 - 隔离临时 `DSH_HOME`：DSH 0.3.0-rc.4 CLI 将 11 个 vendor tarball 以本地 `file:` 离线安装成功（退出码 0）；按清单 13 层 bundle 顺序执行 `--dump-config` 退出码 0，组合出 249 条配置项，含 `rea-mcp` 与默认禁用的 `rea-linux`。仅做安装与配置组合，未启动或下载 REA 引擎。
 - `node docs/compat-check.cjs` 通过（11 个插件、0 失败、0 已知不兼容警告）；运行时 `evaluatePluginCompatibility` 对 `dsh-rea-1.6.1.tgz` 内的 `package.json` 返回 `undefined`（无未满足要求）；从该 tarball 执行 `npm install --offline` 成功（1 个包、无运行时依赖）。
-- 本地校验 `vendor/` 每个 tarball 的 size/sha256 与 manifest 一致、内嵌文件与源码一致，并构建 `better-deepseek-harness-codex-3.3.1.dspack`（63,909,883 字节，11 个 vendored，SHA-256 `b578c0f2e7cd7c408a2d9d4f00f114293c0ab50982f591e920491b550f6d54b9`，64 字节 sidecar 一致）；在线版 3.3.0 回归构建成功（2,580 字节、10 个 npm 插件）。这些静态/容器校验不等于逐个插件的运行时认证。
+- 本地校验 `vendor/` 每个 tarball 的 size/sha256 与 manifest 一致、内嵌文件与源码一致，并构建 `better-deepseek-harness-codex-3.3.1.dspack`（63,909,883 字节，11 个 vendored，SHA-256 `b578c0f2e7cd7c408a2d9d4f00f114293c0ab50982f591e920491b550f6d54b9`，64 字节 sidecar 一致）。本地静态/容器校验不等于逐个插件的运行时认证。
+- 在线版构建成功（`better-deepseek-harness-codex-3.3.1-online.dspack`，2,853 字节，manifest v5 / `.dspack` v3，恰含 `dspack.json` 与 4 份 profile 文件，无 `vendor/`；11 个依赖 = 10 个 npm 精确版本 + 1 个 GitHub 固定 commit）。ZIP 内 profile 文件与 `online/` 源字节一致；sha256 sidecar 为 64 字节无换行并与当次构建匹配。
+- 隔离临时 `DSH_HOME` 中解出在线容器、以 pnpm 11.21.0 安装：退出码 0，共 128 个包；lockfile 中 `dsh-rea@1.6.1` 来自 `git+https://github.com/Fanqi89/dsh-rea.git#f0af7f9bec0d27880b678e116f00889a73c4d4d4`，其余 10 个来自 npm。随后 DSH 0.3.0-rc.4 CLI 对同一隔离 online profile 执行 `--dump-config` 退出码 0，组合出 249 条配置项，含 `rea-mcp` 与默认禁用的 `rea-linux`，13 层顺序末尾为 `dsh-rea`。该验证实际联网访问 npm 与 GitHub；只做安装/配置组合，未启动或下载 REA 引擎。
 
 ## 安装
 
@@ -81,17 +83,23 @@ dsh --profile better-deepseek-harness-codex
 
 ## 在线版（非离线）
 
-除本页描述的离线包外，仓库还提供**在线版**源文件（[`online/`](online/README.md)）：在线版**保持 3.3.0**
-（manifest v5 / `.dspack` v3），包体约 3 KB（实测 2,580 字节），只记录 10 个插件的精确版本与来源，
-导入时由启动器从 npm registry 自动下载。离线 3.3.1 新增的 `dsh-rea` 是 GitHub-only、未发布到 npm，因此不在在线版中。
+除本页描述的离线包外，仓库还提供**在线版**源文件（[`online/`](online/README.md)）：在线版同样为 **3.3.1**
+（manifest v5 / `.dspack` v3），包体约 3 KB（本地构建实测 2,853 字节），记录 11 个插件的精确版本与来源：
+10 个 npm 精确版本，加上以 GitHub 完整 commit 固定的 `dsh-rea`。
+
+在线源 `online/manifest.json` 声明 `"github:Fanqi89/dsh-rea": "f0af7f9bec0d27880b678e116f00889a73c4d4d4"`，
+PackForge 映射为 `online/package.json` 的 `"dsh-rea": "github:Fanqi89/dsh-rea#f0af7f9bec0d27880b678e116f00889a73c4d4d4"`。
+`.dspack` v3 仅含 `dspack.json` 与 4 份 profile 文件，不内嵌 `vendor/`；
+导入时 10 个 npm 插件从 registry 下载，`dsh-rea` 从 GitHub 拉取，因此需要同时访问 npm 与 GitHub。
 
 ```bash
 python3 scripts/build-dspack-online.py . dist
-# dist/better-deepseek-harness-codex-3.3.0-online.dspack
+# dist/better-deepseek-harness-codex-3.3.1-online.dspack
 ```
 
-- 在线版 3.3.0 仍为 10 个 npm 插件，与 3.3.0 离线版版本一致；不含 3.3.1 的 `dsh-rea`；不内嵌 `vendor/`，不访问 GitHub。
-- 导入需要联网；国内可用 npmmirror（`https://registry.npmmirror.com`）。
+- 在线版 3.3.1 为 10 个 npm 插件 + 1 个 GitHub 固定 commit 插件，版本与离线版一致；不含 `vendor/`。
+- 导入需要能访问 npm 与 GitHub；国内可用 npmmirror（`https://registry.npmmirror.com`）替代 npm 访问，但它不代理 GitHub。
+- `dsh-rea` 只是 MCP 桥接配置，不含 REA 引擎；首次启用前需准备 `~/.rea/dsh/agents/6.9.0` 或允许联网获取。
 - 详情与来源表见 [`online/README.md`](online/README.md)。
 
 ## v3.2.0-pre.2 变更说明

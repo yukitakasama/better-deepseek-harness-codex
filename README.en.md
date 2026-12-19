@@ -12,9 +12,9 @@ Built on **DSH 0.3.0-rc.4**, current version **3.3.1** (stable / GitHub Latest).
 
 - **New plugin**: `dsh-rea@1.6.1` from GitHub-only `Fanqi89/dsh-rea`, pinned to full commit `f0af7f9bec0d27880b678e116f00889a73c4d4d4` (corresponding to `v1.6.1`; not published on npm), taking the plugin count from 10 to 11. The base stays DSH `0.3.0-rc.4` and the other ten plugin versions are unchanged.
 - **What it does and prerequisite**: `dsh-rea` is a configuration-only bundle that connects the local REA (Reverse Engineer Anything) stdio MCP server through `@deepseek-ai/dsh-mcp-client`, exposing `mcp__rea__*` tools and the `reverse-engineer-anything` skill; it inserts the enabled `rea-mcp` row and the disabled WSL `rea-linux` row. This pack embeds only the bridge configuration, not the REA engine: the first enablement prefers `~/.rea/dsh/agents/6.9.0`, otherwise falls back to fetching `rea-agents@6.9.0` via `npx -y rea-agents@6.9.0 mcp` with network; upstream `scripts/setup-rea-tools.ps1` / `.sh` can preinstall it locally. "Offline" therefore covers `.dspack` import and self-contained plugin dependencies; offline REA use requires preprovisioning the engine.
-- **Offline packaging and compatibility**: `dsh-rea-1.6.1.tgz` (39,978 bytes, no runtime dependencies) ships in `vendor/` and all 11 plugins are self-contained; the built pack measures 63,909,883 bytes (about 64 MB), `.dspack` v4 with manifest v6. `engines.dsh >=0.2.1-rc.2` admits 0.3.0-rc.4, though upstream compatibility audits stop at `0.2.2-rc.1`; runtime compatibility evaluation and isolated DSH CLI composition both passed here (see Verification below).
-- **Online edition unchanged**: it stays at 3.3.0 (ten npm plugins); the GitHub-only `dsh-rea` added in 3.3.1 is not included online.
-- **Release status**: stable channel, released by the repository Release workflow as [GitHub Release v3.3.1 (Latest)](https://github.com/yukitakasama/better-deepseek-harness-codex/releases/tag/v3.3.1).
+- **Packaging and compatibility**: the offline edition embeds `dsh-rea-1.6.1.tgz` (39,978 bytes, no runtime dependencies) in `vendor/`, and all 11 plugins are self-contained; the built offline pack measures 63,909,883 bytes (about 64 MB), `.dspack` v4 with manifest v6. `engines.dsh >=0.2.1-rc.2` admits 0.3.0-rc.4, though upstream compatibility audits stop at `0.2.2-rc.1`; runtime compatibility evaluation and isolated DSH CLI composition both passed here (see Verification below).
+- **Online edition synced**: the online edition is also **3.3.1** (11 plugins: ten exact npm versions plus one pinned GitHub commit), `.dspack` v3 with manifest v5 and no `vendor/`, locally built at 2,853 bytes (about 3 KB). Its source pins the full commit with a `github:Fanqi89/dsh-rea` coordinate, which PackForge maps to `dsh-rea: github:Fanqi89/dsh-rea#<commit>`; on import the ten npm plugins are downloaded from npm and `dsh-rea` is fetched from GitHub, so access to both npm and GitHub is required. The REA engine itself is still not bundled.
+- **Release status**: stable channel, released by the repository Release workflow as [GitHub Release v3.3.1 (Latest)](https://github.com/yukitakasama/better-deepseek-harness-codex/releases/tag/v3.3.1), with offline and online `.dspack` files and their `.sha256` sidecars.
 
 ## 3.3.0
 
@@ -41,7 +41,7 @@ Built on **DSH 0.3.0-rc.4**, current version **3.3.1** (stable / GitHub Latest).
 | `dsh-context` | 0.97.0 | Context insight: composition, evolution and multi-agent collaboration |
 | `dsh-blender-plugin` | 3.1.0-alpha.1 | Blender bridge: 15 model tools driving GUI / headless Blender |
 | `@nanmicoder/dsh-agent-teams` | 0.1.34 | Agent Teams multi-agent collaboration: task assignment, parallel runs, team comms |
-| `dsh-rea` | 1.6.1 | REA (Reverse Engineer Anything) MCP bridge: connects local REA via `dsh-mcp-client`, exposing `mcp__rea__*` tools and the `reverse-engineer-anything` skill (offline edition only; provision or fetch the REA engine before first use) |
+| `dsh-rea` | 1.6.1 | REA (Reverse Engineer Anything) MCP bridge: connects local REA via `dsh-mcp-client`, exposing `mcp__rea__*` tools and the `reverse-engineer-anything` skill (offline edition embeds the `vendor/` tarball; online edition fetches the pinned GitHub commit; provision or fetch the REA engine before first use) |
 
 ## Compatibility and Validation
 
@@ -52,7 +52,7 @@ Built on **DSH 0.3.0-rc.4**, current version **3.3.1** (stable / GitHub Latest).
 - `dsh-mobile-plugin@0.5.204` and `dshmarket@1.88.5`: peer ranges now include `^0.3.0-alpha.1` / `^0.3.0-0`.
 - `dsh-flash-presets@0.4.2`: upstream `docs/版本与兼容性.md` records DSH 0.3.0-alpha.1 / 0.3.0-rc.1 / 0.3.0-rc.2 as verified.
 - `@nanmicoder/dsh-agent-teams@0.1.34`: upstream `compatibility.json` lists `0.3.0-rc.1` as a preview host (the recommended host is still 0.2.2-rc.5).
-- `dsh-rea@1.6.1`: `engines.dsh >=0.2.1-rc.2` admits 0.3.0-rc.4 with optional peer `@deepseek-ai/dsh-mcp-client >=0.2.1-rc.2`; upstream `docs/COMPAT-VERSIONS.md` only audits through `0.2.2-rc.1` and makes no 0.3.0-line declaration, so this pack includes it based on that engine range and isolated validation (runtime compatibility evaluation reports no unmet requirements; the 13-layer `--dump-config` succeeds and contains `rea-mcp`). The REA engine itself is not bundled.
+- `dsh-rea@1.6.1`: `engines.dsh >=0.2.1-rc.2` admits 0.3.0-rc.4 with optional peer `@deepseek-ai/dsh-mcp-client >=0.2.1-rc.2`; upstream `docs/COMPAT-VERSIONS.md` only audits through `0.2.2-rc.1` and makes no 0.3.0-line declaration, so this pack includes it based on that engine range and isolated validation (runtime compatibility evaluation reports no unmet requirements; `--dump-config` succeeds for both isolated offline and online profiles and contains `rea-mcp`). The offline edition embeds the tarball and the online edition fetches the same GitHub commit; the REA engine itself is not bundled.
 
 **Kept at the current version — upstream publishes no 0.3.0 adaptation**
 
@@ -65,7 +65,9 @@ Built on **DSH 0.3.0-rc.4**, current version **3.3.1** (stable / GitHub Latest).
 
 - Isolated temporary `DSH_HOME`: the DSH 0.3.0-rc.4 CLI installed all 11 vendor tarballs offline from local `file:` specs (exit code 0); `--dump-config` in the manifest 13-bundle order exited 0 and composed 249 config entries including `rea-mcp` and the default-disabled `rea-linux`. This tested installation and config composition only and did not start or download the REA engine.
 - `node docs/compat-check.cjs` passes (11 plugins, 0 failures, 0 known-incompatibility warnings); runtime `evaluatePluginCompatibility` returned `undefined` (no unmet requirements) for `package.json` inside `dsh-rea-1.6.1.tgz`; `npm install --offline` from the tarball succeeded (1 package, no runtime dependencies).
-- Local checks confirm every `vendor/` tarball size/sha256 matches the manifest and embedded files match the source tree, and built `better-deepseek-harness-codex-3.3.1.dspack` (63,909,883 bytes, 11 vendored, SHA-256 `b578c0f2e7cd7c408a2d9d4f00f114293c0ab50982f591e920491b550f6d54b9`, matching 64-byte sidecar); the online 3.3.0 regression build succeeded (2,580 bytes, ten npm plugins). These static/container checks are not a runtime certification of each plugin.
+- Local checks confirm every `vendor/` tarball size/sha256 matches the manifest and embedded files match the source tree, and built `better-deepseek-harness-codex-3.3.1.dspack` (63,909,883 bytes, 11 vendored, SHA-256 `b578c0f2e7cd7c408a2d9d4f00f114293c0ab50982f591e920491b550f6d54b9`, matching 64-byte sidecar). These local static/container checks are not a runtime certification of each plugin.
+- The online build succeeded: `better-deepseek-harness-codex-3.3.1-online.dspack`, 2,853 bytes, manifest v5 / `.dspack` v3, containing exactly `dspack.json` and four profile files with no `vendor/`; its 11 dependencies are ten exact npm versions plus one pinned GitHub commit. The zipped profile files match the `online/` source bytes, and the sha256 sidecar is 64 bytes with no newline and matches that build.
+- In an isolated temporary `DSH_HOME`, the online container was extracted and installed with pnpm 11.21.0: exit code 0, 128 packages added; the lockfile records `dsh-rea@1.6.1` from `git+https://github.com/Fanqi89/dsh-rea.git#f0af7f9bec0d27880b678e116f00889a73c4d4d4`, while the other ten came from npm. The DSH 0.3.0-rc.4 CLI then ran `--dump-config` on that same isolated online profile: exit code 0, 249 composed config entries including `rea-mcp` and the default-disabled `rea-linux`, with `dsh-rea` last in the 13-bundle order. This validation actually accessed npm and GitHub over the network; it tested installation/config composition only and did not start or download the REA engine.
 
 ## Install
 
@@ -82,17 +84,23 @@ Or import the `.dspack` from a local file in the DSH launcher (the import itself
 ## Online edition (non-offline)
 
 Besides the offline pack described above, the repository also carries an **online** source
-tree ([`online/`](online/README.md)). The online edition **stays at 3.3.0** (manifest v5 / `.dspack` v3),
-is about 3 KB (measured 2,580 bytes), and records only the ten plugins' exact versions and sources;
-the launcher downloads them from the npm registry on import. The `dsh-rea` added in offline 3.3.1 is GitHub-only and not published to npm, so it is not included online.
+tree ([`online/`](online/README.md)). The online edition is also **3.3.1** (manifest v5 / `.dspack` v3),
+is about 3 KB (locally built and measured at 2,853 bytes), and records all 11 plugins' exact versions and sources:
+ten exact npm versions plus `dsh-rea` pinned to a full GitHub commit.
+
+The online source `online/manifest.json` declares `"github:Fanqi89/dsh-rea": "f0af7f9bec0d27880b678e116f00889a73c4d4d4"`,
+which PackForge maps to `"dsh-rea": "github:Fanqi89/dsh-rea#f0af7f9bec0d27880b678e116f00889a73c4d4d4"` in `online/package.json`.
+The `.dspack` v3 container holds only `dspack.json` and four profile files, with no `vendor/`;
+on import the ten npm plugins are downloaded from the registry and `dsh-rea` is fetched from GitHub, so both npm and GitHub must be reachable.
 
 ```bash
 python3 scripts/build-dspack-online.py . dist
-# dist/better-deepseek-harness-codex-3.3.0-online.dspack
+# dist/better-deepseek-harness-codex-3.3.1-online.dspack
 ```
 
-- The online 3.3.0 pack keeps the ten npm plugins whose versions match the 3.3.0 offline edition; it excludes 3.3.1's `dsh-rea`, embeds no `vendor/`, and needs no GitHub access.
-- Importing needs network access to npm; npmmirror (`https://registry.npmmirror.com`) works.
+- Online 3.3.1 contains ten npm plugins plus one plugin pinned to a GitHub commit, matching the offline version set; it embeds no `vendor/`.
+- Importing needs access to both npm and GitHub; npmmirror (`https://registry.npmmirror.com`) can substitute for npm access, but it does not proxy GitHub.
+- `dsh-rea` is only the MCP bridge configuration, not the REA engine; prepare `~/.rea/dsh/agents/6.9.0` or allow network fetching before first use.
 - See [`online/README.md`](online/README.md) for details and the sources table.
 
 ## v3.2.0-pre.2 changes

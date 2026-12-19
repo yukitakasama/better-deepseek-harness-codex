@@ -73,9 +73,75 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Plan existing-release asset and notes updates
+        id: state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.meta.outputs.tag }}"
+          VERSION="${{ steps.meta.outputs.version }}"
+          NAME="${{ steps.meta.outputs.name }}"
+          NOTES="docs/release-notes-v$VERSION.md"
+          ONLINE="$NAME-$VERSION-online.dspack"
+          if [ ! -f "$NOTES" ]; then
+            echo "::error::missing required bilingual release notes: $NOTES"
+            exit 1
+          fi
+          echo "online_name=$ONLINE" >> "$GITHUB_OUTPUT"
+          if [ "${{ steps.check.outputs.exists }}" != "true" ]; then
+            echo "need_online_build=true" >> "$GITHUB_OUTPUT"
+            echo "upload_online=true" >> "$GITHUB_OUTPUT"
+            echo "upload_mode=create" >> "$GITHUB_OUTPUT"
+            echo "update_notes=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          ASSETS=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          has_dspack=false
+          has_sidecar=false
+          if printf '%s\n' "$ASSETS" | grep -Fxq "$ONLINE"; then has_dspack=true; fi
+          if printf '%s\n' "$ASSETS" | grep -Fxq "$ONLINE.sha256"; then has_sidecar=true; fi
+          if [ "$has_dspack" = true ] && [ "$has_sidecar" = true ]; then
+            echo "Online assets already exist on $TAG - leaving them untouched."
+            echo "need_online_build=false" >> "$GITHUB_OUTPUT"
+            echo "upload_online=false" >> "$GITHUB_OUTPUT"
+            echo "upload_mode=none" >> "$GITHUB_OUTPUT"
+          elif [ "$has_dspack" = false ] && [ "$has_sidecar" = false ]; then
+            echo "Online assets absent on $TAG - building and uploading them."
+            echo "need_online_build=true" >> "$GITHUB_OUTPUT"
+            echo "upload_online=true" >> "$GITHUB_OUTPUT"
+            echo "upload_mode=create" >> "$GITHUB_OUTPUT"
+          else
+            # A previous upload may have failed between the two assets. Repair only this online pair.
+            echo "::warning::Only one online asset exists on $TAG - rebuilding and replacing the online pair only."
+            echo "need_online_build=true" >> "$GITHUB_OUTPUT"
+            echo "upload_online=true" >> "$GITHUB_OUTPUT"
+            echo "upload_mode=replace" >> "$GITHUB_OUTPUT"
+          fi
+          BODY_FILE="$RUNNER_TEMP/release-body-v$VERSION.txt"
+          gh release view "$TAG" --json body --jq '.body' > "$BODY_FILE"
+          if python3 - "$NOTES" "$BODY_FILE" <<'PY'
+          from pathlib import Path
+          import sys
+          expected = Path(sys.argv[1]).read_text(encoding="utf-8")
+          actual = Path(sys.argv[2]).read_text(encoding="utf-8")
+          raise SystemExit(0 if actual.rstrip("\n") == expected.rstrip("\n") else 1)
+          PY
+          then
+            echo "Release notes already match $NOTES - leaving the body untouched."
+            echo "update_notes=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Release notes differ from $NOTES - will update the existing release body."
+            echo "update_notes=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build .dspack and .sha256
         if: steps.check.outputs.exists == 'false'
         run: python3 scripts/build-dspack.py . .
+
+      - name: Build online .dspack and .sha256
+        if: steps.state.outputs.need_online_build == 'true'
+        run: python3 scripts/build-dspack-online.py . .
 
       - name: Create GitHub release
         if: steps.check.outputs.exists == 'false'
@@ -86,17 +152,54 @@ jobs:
           VERSION="${{ steps.meta.outputs.version }}"
           NAME="${{ steps.meta.outputs.name }}"
           DSPACK="$NAME-$VERSION.dspack"
+          ONLINE="${{ steps.state.outputs.online_name }}"
           NOTES="docs/release-notes-v$VERSION.md"
           ARGS=(release create "$TAG" --title "$TAG" --target main)
           if [ ! -f "$NOTES" ]; then
             echo "::error::missing required bilingual release notes: $NOTES"
             exit 1
           fi
+          for artifact in "$DSPACK" "$DSPACK.sha256" "$ONLINE" "$ONLINE.sha256"; do
+            if [ ! -f "$artifact" ]; then
+              echo "::error::missing release artifact: $artifact"
+              exit 1
+            fi
+          done
           ARGS+=(--notes-file "$NOTES")
           if [ "${{ steps.channel.outputs.prerelease }}" = "true" ]; then
             ARGS+=(--prerelease)
           else
             ARGS+=(--latest)
           fi
-          ARGS+=("$DSPACK" "$DSPACK.sha256")
+          ARGS+=("$DSPACK" "$DSPACK.sha256" "$ONLINE" "$ONLINE.sha256")
           gh "${ARGS[@]}"
+
+      - name: Upload missing online assets to existing release
+        if: steps.state.outputs.upload_online == 'true' && steps.check.outputs.exists == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.meta.outputs.tag }}"
+          ONLINE="${{ steps.state.outputs.online_name }}"
+          for artifact in "$ONLINE" "$ONLINE.sha256"; do
+            if [ ! -f "$artifact" ]; then
+              echo "::error::missing online release artifact: $artifact"
+              exit 1
+            fi
+          done
+          ARGS=(upload "$TAG")
+          if [ "${{ steps.state.outputs.upload_mode }}" = "replace" ]; then
+            ARGS+=(--clobber)
+          fi
+          gh release "${ARGS[@]}" "$ONLINE" "$ONLINE.sha256"
+
+      - name: Update existing release notes
+        if: steps.state.outputs.update_notes == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.meta.outputs.tag }}"
+          NOTES="docs/release-notes-v${{ steps.meta.outputs.version }}.md"
+          gh release edit "$TAG" --notes-file "$NOTES"
