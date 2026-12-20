@@ -43,7 +43,7 @@ python3 scripts/build-dspack-online.py . dist
 
 产物：
 
-- `dist/better-deepseek-harness-codex-3.3.2-online.dspack`（实测 2,813 字节，SHA-256 `346cb7fc6a7d3a9e8149102665cadc6e21a7244b1e02903c09b67d8b349ec42e`）
+- `dist/better-deepseek-harness-codex-3.3.2-online.dspack`（GitHub Release 附件实测 2,810 字节，SHA-256 `4d82ada7563ba5df9152d1da0b02e62a022ad3265065c473c730f0ccb47165b4`）
 - `dist/better-deepseek-harness-codex-3.3.2-online.dspack.sha256`（64 字节，无换行）
 
 脚本会先校验清单（manifest v5/profile、精确 npm 版本、`package.json.dependencies` 等于由坐标推导的包名/规格、
@@ -72,12 +72,11 @@ python3 scripts/build-dspack-online.py . dist
   `billion-context@0.1.219`（均无 `engines.dsh` 声明，四者在 DSH 0.3.0-rc.4 上实测可挂载）。
 - 静态口径以仓库 `docs/compat-check.cjs` 为准：11 个插件、0 失败、0 已知不兼容警告。
 
-## 验证（3.3.2 本地实测）
+## 验证（3.3.2，基于 GitHub Release 发布附件）
 
-- 离线容器与在线容器均由 `scripts/build-dspack-online.py` / `scripts/build-dspack.py` 在本地构建成功；
-  在线容器 2,813 字节、manifest v5 / `.dspack` v3，ZIP 恰含 `dspack.json` 与 4 份 profile 文件，无 `vendor/`，
-  profile 文件与 `online/` 源字节一致，64 字节 sidecar 与包体 SHA-256 一致。
-- 隔离临时 `DSH_HOME` 中解出在线 `.dspack`，冷 store 下 `pnpm install` 退出码 0（+131 个包，12.1s）；
+- 离线与在线容器由仓库 Release 工作流构建并发布，已下载附件复核：离线附件 62,809,037 字节（SHA-256 `1563769a97dbc99196b0c007ab5f2bc8858d4e29d587aee999fc05e359a91b7d`），内容与本地重建逐条目一致；
+  在线容器 2,810 字节（SHA-256 `4d82ada7563ba5df9152d1da0b02e62a022ad3265065c473c730f0ccb47165b4`）、manifest v5 / `.dspack` v3，ZIP 恰含 `dspack.json` 与 4 份 profile 文件，无 `vendor/`，profile 文件与 `online/` 源字节一致，64 字节 sidecar 与包体 SHA-256 一致。
+- 隔离临时 `DSH_HOME` 中解出在线 `.dspack`，冷 store 下 `pnpm install` 退出码 0（+131 个包）；
   lockfile 记录 `cremator-dsh@0.2.7`、`@cremator/core@0.2.7`、`dsh-ptc-python-win@0.1.0`，`git+` 条目为 0。
 - 同一隔离 profile 上 DSH 0.3.0-rc.4 CLI `--dump-config`：退出码 0、stderr 0 行、250 条顶层配置项，
   13 个 bundle 顺序末尾为 `dsh-ptc-python-win`，含 `cremator`、`cremator-client`、`preset-ptc-python`、`ptc-python-client`，
@@ -89,8 +88,8 @@ This directory is the **online** source of `better-deepseek-harness-codex`, para
 at the repository root. It ships no tarballs: the `.dspack` (v3 container, manifest v5) records the eleven
 plugins and exact npm versions, and the launcher resolves them on import. Build with
 `python3 scripts/build-dspack-online.py . dist`; the artifact is
-`better-deepseek-harness-codex-3.3.2-online.dspack` (measured at 2,813 bytes, SHA-256
-`346cb7fc6a7d3a9e8149102665cadc6e21a7244b1e02903c09b67d8b349ec42e`) plus its SHA-256 sidecar.
+`better-deepseek-harness-codex-3.3.2-online.dspack` (measured at 2,810 bytes from the published GitHub Release asset, SHA-256
+`4d82ada7563ba5df9152d1da0b02e62a022ad3265065c473c730f0ccb47165b4`) plus its SHA-256 sidecar.
 
 All eleven plugins are exact npm versions: `dshmarket` 1.88.5, `dsh-flash-presets` 0.4.2,
 `dsh-mobile-plugin` 0.5.204, `dsh-better-sidebar` 0.35.1, `billion-context` 0.1.219,
@@ -121,10 +120,10 @@ starts a fresh process per `run_code`. `dsh-windows-mcp@0.2.22`, `dsh-whale-widg
 `dsh-blender-plugin@3.1.0-alpha.1` and `billion-context@0.1.219` stay at their current versions because
 upstream publishes no 0.3.0 adaptation; all four mount on DSH 0.3.0-rc.4 in practice.
 
-Local verification: the online container is 2,813 bytes with manifest v5 / `.dspack` v3, exactly
+Verification of the published GitHub Release assets: the online container is 2,810 bytes with manifest v5 / `.dspack` v3, exactly
 `dspack.json` plus four profile files matching the `online/` source bytes, and a 64-byte sidecar matching
 the package SHA-256. In an isolated temporary `DSH_HOME` the extracted profile installed with pnpm 11.21.0
-from a cold store: exit 0, 131 packages added in 12.1 s; the lockfile records `cremator-dsh@0.2.7`,
+from a cold store: exit 0, 131 packages added; the lockfile records `cremator-dsh@0.2.7`,
 `@cremator/core@0.2.7` and `dsh-ptc-python-win@0.1.0` with zero `git+` entries. `--dump-config` on that
 profile exited 0 with 0 stderr lines and 250 top-level config entries, `dsh-ptc-python-win` last in the
 13-bundle order, including `cremator`, `cremator-client`, `preset-ptc-python` and `ptc-python-client` and
