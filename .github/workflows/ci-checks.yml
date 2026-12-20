@@ -183,8 +183,14 @@ jobs:
                       raise SystemExit(f"npm dependency is not an exact version: {coord}={pin}")
                   expected_pkg_deps[coord] = pin
                   npm_count += 1
-          if (npm_count, git_count) != (10, 1) or "dsh-rea" not in expected_pkg_deps:
-              raise SystemExit(f"expected ten npm plugins plus GitHub-pinned dsh-rea, got npm={npm_count} git={git_count}")
+          if (npm_count, git_count) != (11, 0):
+              raise SystemExit(f"expected eleven npm plugins and no GitHub-pinned dependency, got npm={npm_count} git={git_count}")
+          for required in ("cremator-dsh", "dsh-ptc-python-win", "billion-context"):
+              if required not in expected_pkg_deps:
+                  raise SystemExit(f"online manifest is missing required plugin {required}")
+          for removed in ("dsh-context", "dsh-rea"):
+              if removed in expected_pkg_deps:
+                  raise SystemExit(f"online manifest must not contain removed plugin {removed}")
           if packed_package.get("dependencies") != expected_pkg_deps:
               raise SystemExit("online package.json dependencies do not equal the PackForge-derived coordinates")
           bundles = packed.get("bundles")

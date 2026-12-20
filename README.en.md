@@ -3,10 +3,20 @@
 简体中文 | English
 
 A DeepSeek Harness modpack for **Coding users**, aligned with the style and features of Codex.
-Built on **DSH 0.3.0-rc.4**, current version **3.3.1** (stable / GitHub Latest).
+Built on **DSH 0.3.0-rc.4**, current version **3.3.2** (stable / GitHub Latest).
 
 > Modpack identifier: `better-deepseek-harness-codex` (repo name / `.dspack` prefix / profile name).
 > Community modpack — not an official DeepSeek product.
+
+## 3.3.2
+
+- **Plugin list change (still 11)**: removed `dsh-context@0.97.0` and `dsh-rea@1.6.1`; added `dsh-ptc-python-win@0.1.0` and `cremator-dsh@0.2.7`. The other nine plugin versions and the DSH `0.3.0-rc.4` base are unchanged, and `billion-context@0.1.219` stays in the list.
+- **Added `dsh-ptc-python-win@0.1.0`** ([yukitakasama/dsh-ptc-python-win](https://github.com/yukitakasama/dsh-ptc-python-win), published on npm): a Windows-only CPython PTC runtime provider that switches the `run_code` program language from TypeScript to Python, lets programs call tools as `await tools.name({...})`, and adds the `ptc-python` agent preset plus the GUI `python` badge/highlighting. It declares only `engines.node >=20`, with no `engines.dsh` or DSH peer. Prerequisites and limits: Windows only, with a usable local CPython interpreter; no file sandbox constraints (`sandboxMode` is `undefined`); a fresh process per `run_code` with no REPL state; the upstream preset disables the TypeScript-runtime `workflow-ptc` / `tool-workflow`.
+- **Added `cremator-dsh@0.2.7`** ([zman406986/Agent-Memory-CREMATOR](https://github.com/zman406986/Agent-Memory-CREMATOR), npm `latest`): three-tier context management — T1 model-guided reversible pruning, T2 zero-call chronological folding, T3 cached-prefix summarization fallback — mounted as the `cremator` / `cremator-client` rows through `dsh.bundle.patch`. Its `package.json` has no `engines.dsh`, only the optional peer `@deepseek-ai/dsh >=0.0.0-0`, and `engines.node >=22.16.0 <23.0.0 || >=24.0.0`. Upstream `main` already has a 0.2.8 commit that is not published to npm (no matching tag/release, and the repository carries no `dist`); this pack uses only the published exact npm version 0.2.7. **Note**: v3.2.1 had swapped it out because of real-world compaction issues in an earlier upstream version; this release re-adds 0.2.7 as requested, and the pack validates installation, dependency resolution and config composition only, not compaction quality at runtime.
+- **Offline packaging**: `dsh-ptc-python-win-0.1.0.tgz` is 30,953 bytes with no runtime dependencies; `cremator-dsh-0.2.7.tgz` is 420,054 bytes and embeds `@cremator/core@0.2.7`, `@deepseek-ai/schemastery@3.20.1`, `@deepseek-ai/cosmokit@1.10.1` and `@standard-schema/spec@1.1.0`, with its `dependencies` fields cleared. All 11 plugins ship as self-contained vendored tarballs; `vendor/dsh-context-0.97.0.tgz` and `vendor/dsh-rea-1.6.1.tgz` were deleted. The locally built `better-deepseek-harness-codex-3.3.2.dspack` measures 62,809,037 bytes (about 62.8 MB / 59.9 MiB), `.dspack` v4 with manifest v6.
+- **Online edition synced**: the online edition is also **3.3.2**; all 11 plugins are exact npm versions (0 GitHub-pinned dependencies), `.dspack` v3 with manifest v5 and no `vendor/`, locally built at 2,813 bytes (about 2.8 KB). The `github:Fanqi89/dsh-rea` coordinate, `dsh-context` and `dsh-rea` are gone from the lists, and `minimumReleaseAgeExclude` registers all 11 exact versions one by one. Importing needs only the npm registry (npmmirror can substitute for all of it; GitHub is no longer required).
+- **Verification**: see "Compatibility and Validation" below. `node docs/compat-check.cjs` passes (11 plugins, 0 failures, 0 known-incompatibility warnings); the runtime `evaluatePluginCompatibility` returned `undefined` (no unmet requirements) for the `package.json` inside both new tarballs.
+- **Release status**: stable channel (not listed in `docs/prerelease-versions.txt`), published by the repository Release workflow as [GitHub Release v3.3.2 (Latest)](https://github.com/yukitakasama/better-deepseek-harness-codex/releases/tag/v3.3.2), with the offline and online `.dspack` files and their `.sha256` sidecars as four assets.
 
 ## 3.3.1
 
@@ -38,21 +48,24 @@ Built on **DSH 0.3.0-rc.4**, current version **3.3.1** (stable / GitHub Latest).
 | `billion-context` | 0.1.219 | Context compression: small windows, fewer tokens, month-long sessions (ranxianglei/billion-context) |
 | `dsh-windows-mcp` | 0.2.22 | Windows desktop automation through the in-box MCP bridge to Windows-MCP |
 | `dsh-whale-widget` | 0.4.2 | DeepSeek balance whale widget in the lower-right corner |
-| `dsh-context` | 0.97.0 | Context insight: composition, evolution and multi-agent collaboration |
+| `cremator-dsh` | 0.2.7 | Three-tier context management (CREMATOR): reversible T1 pruning, chronological T2 folding, cached-prefix T3 summarization fallback (Agent-Memory-CREMATOR; exact npm version; compaction quality not certified) |
 | `dsh-blender-plugin` | 3.1.0-alpha.1 | Blender bridge: 15 model tools driving GUI / headless Blender |
 | `@nanmicoder/dsh-agent-teams` | 0.1.34 | Agent Teams multi-agent collaboration: task assignment, parallel runs, team comms |
-| `dsh-rea` | 1.6.1 | REA (Reverse Engineer Anything) MCP bridge: connects local REA via `dsh-mcp-client`, exposing `mcp__rea__*` tools and the `reverse-engineer-anything` skill (offline edition embeds the `vendor/` tarball; online edition fetches the pinned GitHub commit; provision or fetch the REA engine before first use) |
+| `dsh-ptc-python-win` | 0.1.0 | Windows CPython PTC runtime: `run_code` programs use Python and call tools as `await tools.name({...})`, adding the `ptc-python` preset (Windows only; needs local CPython) |
 
 ## Compatibility and Validation
 
-**Upgraded or added — upstream declares / admits the 0.3.0 line**
+**Upstream declares / admits the 0.3.0 line**
 
-- `dsh-better-sidebar@0.35.1`: `engines.dsh >=0.3.0-rc.1 <0.4.0` and every `@deepseek-ai/dsh-*` peer is `^0.3.0-rc.1`; the previous boot-skip on 0.2.2-rc.5 disappears with the base upgrade.
-- `dsh-context@0.97.0`: `engines.dsh` includes `>=0.3.0-rc.2` and `dsh.compatibility.dshReleases` marks `0.3.0-rc.2+` as compatible.
-- `dsh-mobile-plugin@0.5.204` and `dshmarket@1.88.5`: peer ranges now include `^0.3.0-alpha.1` / `^0.3.0-0`.
+- `dsh-better-sidebar@0.35.1`: `engines.dsh >=0.3.0-rc.1 <0.4.0` and every `@deepseek-ai/dsh-*` peer is `^0.3.0-rc.1`.
+- `dsh-mobile-plugin@0.5.204` and `dshmarket@1.88.5`: peer ranges include `^0.3.0-alpha.1` / `^0.3.0-0`.
 - `dsh-flash-presets@0.4.2`: upstream `docs/版本与兼容性.md` records DSH 0.3.0-alpha.1 / 0.3.0-rc.1 / 0.3.0-rc.2 as verified.
 - `@nanmicoder/dsh-agent-teams@0.1.34`: upstream `compatibility.json` lists `0.3.0-rc.1` as a preview host (the recommended host is still 0.2.2-rc.5).
-- `dsh-rea@1.6.1`: `engines.dsh >=0.2.1-rc.2` admits 0.3.0-rc.4 with optional peer `@deepseek-ai/dsh-mcp-client >=0.2.1-rc.2`; upstream `docs/COMPAT-VERSIONS.md` only audits through `0.2.2-rc.1` and makes no 0.3.0-line declaration, so this pack includes it based on that engine range and isolated validation (runtime compatibility evaluation reports no unmet requirements; `--dump-config` succeeds for both isolated offline and online profiles and contains `rea-mcp`). The offline edition embeds the tarball and the online edition fetches the same GitHub commit; the REA engine itself is not bundled.
+
+**Added in this version (read before installing)**
+
+- `cremator-dsh@0.2.7`: no `engines.dsh`; its only DSH declaration is the optional peer `@deepseek-ai/dsh >=0.0.0-0` (which admits `0.3.0-rc.4`), with `engines.node >=22.16.0 <23.0.0 || >=24.0.0`. Upstream README benchmarks used the earlier DSH 0.2.3; this pack includes it on the strength of that peer range plus isolated validation here (runtime compatibility evaluation reports no unmet requirements; offline and online `--dump-config` both compose `cremator` and `cremator-client`). v3.2.1 had swapped it out because of real-world compaction issues in an earlier upstream version; this release re-adds it at npm's latest 0.2.7 as requested (upstream `main`'s 0.2.8 is not yet published to npm and ships no built artifacts). **This pack validates installation, dependency resolution and config composition only; it does not certify compaction quality at runtime.**
+- `dsh-ptc-python-win@0.1.0`: a Windows-only CPython PTC runtime provider (`run_code` programs are Python, tools are called as `await tools.name({...})`, adding the `ptc-python` agent preset and the GUI `python` badge/highlighting). It declares only `engines.node >=20`, with no `engines.dsh` or DSH peer; `compat-check` reports INFO, the runtime evaluator here returned `undefined` (no unmet requirements), and the isolated `--dump-config` succeeds with `preset-ptc-python` and `ptc-python-client`. Prerequisites: Windows and a local CPython interpreter; it provides no file sandbox constraints (`sandboxMode` is `undefined`), starts a fresh process per `run_code` with no REPL state, and its preset disables the TypeScript-runtime `workflow-ptc` / `tool-workflow`.
 
 **Kept at the current version — upstream publishes no 0.3.0 adaptation**
 
@@ -63,11 +76,11 @@ Built on **DSH 0.3.0-rc.4**, current version **3.3.1** (stable / GitHub Latest).
 
 **Verification**
 
-- Isolated temporary `DSH_HOME`: the DSH 0.3.0-rc.4 CLI installed all 11 vendor tarballs offline from local `file:` specs (exit code 0); `--dump-config` in the manifest 13-bundle order exited 0 and composed 249 config entries including `rea-mcp` and the default-disabled `rea-linux`. This tested installation and config composition only and did not start or download the REA engine.
-- `node docs/compat-check.cjs` passes (11 plugins, 0 failures, 0 known-incompatibility warnings); runtime `evaluatePluginCompatibility` returned `undefined` (no unmet requirements) for `package.json` inside `dsh-rea-1.6.1.tgz`; `npm install --offline` from the tarball succeeded (1 package, no runtime dependencies).
-- Local checks confirm every `vendor/` tarball size/sha256 matches the manifest and embedded files match the source tree, and built `better-deepseek-harness-codex-3.3.1.dspack` (63,909,883 bytes, 11 vendored, SHA-256 `b578c0f2e7cd7c408a2d9d4f00f114293c0ab50982f591e920491b550f6d54b9`, matching 64-byte sidecar). These local static/container checks are not a runtime certification of each plugin.
-- The online build succeeded: `better-deepseek-harness-codex-3.3.1-online.dspack`, 2,853 bytes, manifest v5 / `.dspack` v3, containing exactly `dspack.json` and four profile files with no `vendor/`; its 11 dependencies are ten exact npm versions plus one pinned GitHub commit. The zipped profile files match the `online/` source bytes, and the sha256 sidecar is 64 bytes with no newline and matches that build.
-- In an isolated temporary `DSH_HOME`, the online container was extracted and installed with pnpm 11.21.0: exit code 0, 128 packages added; the lockfile records `dsh-rea@1.6.1` from `git+https://github.com/Fanqi89/dsh-rea.git#f0af7f9bec0d27880b678e116f00889a73c4d4d4`, while the other ten came from npm. The DSH 0.3.0-rc.4 CLI then ran `--dump-config` on that same isolated online profile: exit code 0, 249 composed config entries including `rea-mcp` and the default-disabled `rea-linux`, with `dsh-rea` last in the 13-bundle order. This validation actually accessed npm and GitHub over the network; it tested installation/config composition only and did not start or download the REA engine.
+- Isolated temporary `DSH_HOME` (offline): with a cold pnpm store, `pnpm install --offline` (all dependencies are local `file:` vendor tarballs) exited 0 and added 11 packages in 10.5 s; the DSH 0.3.0-rc.4 CLI then ran `--dump-config` in the manifest's 13-bundle order: exit 0, 0 stderr lines, 2,307 stdout lines, composing 250 top-level config entries (counted as `- id:` lines) including `cremator`, `cremator-client`, `preset-ptc-python` and `ptc-python-client`, and containing no `dsh-context`, `dsh-rea`, `rea-mcp` or `rea-linux`. This tested installation and config composition only; no Python program was started and compaction behaviour was not exercised.
+- `node docs/compat-check.cjs` passes (11 plugins, 0 failures, 0 known-incompatibility warnings); the DSH runtime `evaluatePluginCompatibility` returned `undefined` (no unmet requirements) for the `package.json` inside both `dsh-ptc-python-win-0.1.0.tgz` and `cremator-dsh-0.2.7.tgz`.
+- Local checks confirm every `vendor/` tarball's size/sha256 matches the manifest; `dsh-ptc-python-win-0.1.0.tgz` is 30,953 bytes with no runtime dependencies, and `cremator-dsh-0.2.7.tgz` is 420,054 bytes embedding `@cremator/core@0.2.7`, `@deepseek-ai/schemastery@3.20.1`, `@deepseek-ai/cosmokit@1.10.1` and `@standard-schema/spec@1.1.0`. The locally built `better-deepseek-harness-codex-3.3.2.dspack` is 62,809,037 bytes (about 62.8 MB / 59.9 MiB), 11 vendored plugins, `.dspack` v4 with manifest v6, SHA-256 `b759637f5bdb14832b1a094a22179fa97b5665fefa448792d4735ca381689f26`, with a matching 64-byte sidecar. These local static/container checks are not a runtime certification of each plugin.
+- The locally built online `better-deepseek-harness-codex-3.3.2-online.dspack` is 2,813 bytes, `.dspack` v3 with manifest v5, and its ZIP contains exactly `dspack.json` plus four profile files with no `vendor/`; all 11 dependencies are exact npm versions and 0 are GitHub coordinates, the zipped profile files match the `online/` source bytes, and the SHA-256 is `346cb7fc6a7d3a9e8149102665cadc6e21a7244b1e02903c09b67d8b349ec42e` with a matching 64-byte sidecar.
+- Isolated temporary `DSH_HOME` (online): after extracting the online `.dspack`, pnpm 11.21.0 installed with a cold store, exit 0, adding 131 packages in 12.1 s; the lockfile records `cremator-dsh@0.2.7`, `@cremator/core@0.2.7` and `dsh-ptc-python-win@0.1.0`, with zero `git+` entries. On that same isolated profile the DSH 0.3.0-rc.4 CLI `--dump-config` exited 0 with 0 stderr lines and 250 top-level config entries, with `dsh-ptc-python-win` last in the 13-bundle order. This online install accessed only the npm registry (npmjs; both new packages were also confirmed on npmmirror with identical integrity), not GitHub, and tested installation and config composition only.
 
 ## Install
 
@@ -84,23 +97,24 @@ Or import the `.dspack` from a local file in the DSH launcher (the import itself
 ## Online edition (non-offline)
 
 Besides the offline pack described above, the repository also carries an **online** source
-tree ([`online/`](online/README.md)). The online edition is also **3.3.1** (manifest v5 / `.dspack` v3),
-is about 3 KB (locally built and measured at 2,853 bytes), and records all 11 plugins' exact versions and sources:
-ten exact npm versions plus `dsh-rea` pinned to a full GitHub commit.
+tree ([`online/`](online/README.md)). The online edition is also **3.3.2** (manifest v5 / `.dspack` v3),
+was locally built and measured at 2,813 bytes (about 2.8 KB), and records all 11 plugins' exact versions and sources:
+**all 11 are exact npm versions, with no GitHub-pinned dependency** — `dsh-rea` was removed in this release, and
+`cremator-dsh@0.2.7` and `dsh-ptc-python-win@0.1.0` are both published on npm.
 
-The online source `online/manifest.json` declares `"github:Fanqi89/dsh-rea": "f0af7f9bec0d27880b678e116f00889a73c4d4d4"`,
-which PackForge maps to `"dsh-rea": "github:Fanqi89/dsh-rea#f0af7f9bec0d27880b678e116f00889a73c4d4d4"` in `online/package.json`.
+`online/manifest.json`'s `dependencies` map the eleven package names directly to exact versions (for example
+`"cremator-dsh": "0.2.7"` and `"dsh-ptc-python-win": "0.1.0"`), and `online/package.json` lists the same
+`dependencies`; `online/pnpm-workspace.yaml`'s `minimumReleaseAgeExclude` registers all 11 versions one by one.
 The `.dspack` v3 container holds only `dspack.json` and four profile files, with no `vendor/`;
-on import the ten npm plugins are downloaded from the registry and `dsh-rea` is fetched from GitHub, so both npm and GitHub must be reachable.
+on import only the npm registry is needed (this validation accessed npm only, not GitHub; npmmirror can substitute).
 
 ```bash
 python3 scripts/build-dspack-online.py . dist
-# dist/better-deepseek-harness-codex-3.3.1-online.dspack
+# dist/better-deepseek-harness-codex-3.3.2-online.dspack
 ```
 
-- Online 3.3.1 contains ten npm plugins plus one plugin pinned to a GitHub commit, matching the offline version set; it embeds no `vendor/`.
-- Importing needs access to both npm and GitHub; npmmirror (`https://registry.npmmirror.com`) can substitute for npm access, but it does not proxy GitHub.
-- `dsh-rea` is only the MCP bridge configuration, not the REA engine; prepare `~/.rea/dsh/agents/6.9.0` or allow network fetching before first use.
+- Online 3.3.2 contains eleven exact-version npm plugins matching the offline edition's versions; it embeds no `vendor/` and does not need GitHub.
+- Both new packages `cremator-dsh@0.2.7` and `dsh-ptc-python-win@0.1.0` were confirmed on npm and npmmirror with identical integrity.
 - See [`online/README.md`](online/README.md) for details and the sources table.
 
 ## v3.2.0-pre.2 changes

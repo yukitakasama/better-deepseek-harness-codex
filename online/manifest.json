@@ -2,14 +2,14 @@
   "manifestVersion": 5,
   "type": "profile",
   "name": "better-deepseek-harness-codex",
-  "version": "3.3.1",
+  "version": "3.3.2",
   "displayName": {
     "zh-CN": "更好的 deepseek harness（codex 风格·在线版）",
     "en-US": "Better DeepSeek Harness (Codex Style, Online)"
   },
   "description": {
-    "zh-CN": "面向 Coding 用户的 DSH 整合包（在线版）。基于 DSH 0.3.0-rc.4，挂载 11 个插件（含 dsh-flash-presets 精简预设与计划模式、dsh-rea 1.6.1 REA MCP 桥接）；包内只记录插件清单、npm 精确版本与 GitHub 钉定提交，导入时由启动器从 npm registry 和 GitHub 下载并安装，不内嵌 vendor tarball。",
-    "en-US": "Online DSH modpack for coding workflows, based on DSH 0.3.0-rc.4. Eleven plugins ship inside the profile (including dsh-flash-presets lean presets and plan mode, plus dsh-rea 1.6.1 for the REA MCP bridge). The pack records only the plugin list, exact npm versions and pinned GitHub commits; on import the launcher downloads and installs them from the npm registry and GitHub, with no vendored tarballs."
+    "zh-CN": "面向 Coding 用户的 DSH 整合包（在线版）。基于 DSH 0.3.0-rc.4，挂载 11 个插件（含 dsh-flash-presets 精简预设与计划模式、dsh-ptc-python-win 0.1.0 Windows CPython PTC 运行时、cremator-dsh 0.2.7 三层上下文管理）；包内只记录插件清单与 npm 精确版本，导入时由启动器从 npm registry 下载并安装，不内嵌 vendor tarball。",
+    "en-US": "Online DSH modpack for coding workflows, based on DSH 0.3.0-rc.4. Eleven plugins ship inside the profile (including dsh-flash-presets lean presets and plan mode, plus dsh-ptc-python-win 0.1.0 for a Windows CPython PTC runtime and cremator-dsh 0.2.7 for three-tier context management). The pack records only the plugin list and exact npm versions; on import the launcher downloads and installs them from the npm registry, with no vendored tarballs."
   },
   "author": "yukitakasama",
   "category": "coding",
@@ -36,10 +36,10 @@
     "billion-context",
     "dsh-windows-mcp",
     "dsh-whale-widget",
-    "dsh-context",
+    "cremator-dsh",
     "dsh-blender-plugin",
     "@nanmicoder/dsh-agent-teams",
-    "dsh-rea"
+    "dsh-ptc-python-win"
   ],
   "dependencies": {
     "dshmarket": "1.88.5",
@@ -49,9 +49,9 @@
     "billion-context": "0.1.219",
     "dsh-windows-mcp": "0.2.22",
     "dsh-whale-widget": "0.4.2",
-    "dsh-context": "0.97.0",
+    "cremator-dsh": "0.2.7",
     "dsh-blender-plugin": "3.1.0-alpha.1",
     "@nanmicoder/dsh-agent-teams": "0.1.34",
-    "github:Fanqi89/dsh-rea": "f0af7f9bec0d27880b678e116f00889a73c4d4d4"
+    "dsh-ptc-python-win": "0.1.0"
   }
 }

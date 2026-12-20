@@ -24,10 +24,10 @@ const expectedPlugins = [
   "billion-context",
   "dsh-windows-mcp",
   "dsh-whale-widget",
-  "dsh-context",
+  "cremator-dsh",
   "dsh-blender-plugin",
   "@nanmicoder/dsh-agent-teams",
-  "dsh-rea"
+  "dsh-ptc-python-win"
 ];
 
 if (!HOST) {
@@ -126,8 +126,11 @@ const COMPATIBILITY = {
   "dsh-whale-widget": {
     note: "No DSH engine/peer declaration; client-only widget. 0.4.3 upstream does not mention 0.3.0, so this pack keeps 0.4.2."
   },
-  "dsh-context": {
-    engines: ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.2"
+  "cremator-dsh": {
+    peers: {
+      "@deepseek-ai/dsh": ">=0.0.0-0"
+    },
+    note: "0.2.7 declares no engines.dsh; its only DSH declaration is the optional @deepseek-ai/dsh peer >=0.0.0-0, which admits 0.3.0-rc.4. Upstream benchmarks used DSH 0.2.3; included on the strength of that range plus isolated validation on 0.3.0-rc.4 in this profile."
   },
   "dsh-blender-plugin": {
     note: "No engines.dsh; peers are cordis >=4.0.0-rc <5 and dsh-llm/dsh-tools >=0.0.1-rc <2, whose strict semver prerelease rules do not formally admit 0.3.0-rc.4. Mounted on 0.3.0-rc.4 in this profile anyway (no 0.3.0-specific release exists upstream)."
@@ -136,9 +139,8 @@ const COMPATIBILITY = {
     engines: ">=0.1.2-alpha.2",
     note: "Peers are wildcard (*); upstream 0.1.34 release notes / compatibility.json list DSH 0.3.0-rc.1 as a supported preview host."
   },
-  "dsh-rea": {
-    engines: ">=0.2.1-rc.2",
-    note: "GitHub-only config-only bundle Fanqi89/dsh-rea pinned at commit f0af7f9bec0d27880b678e116f00889a73c4d4d4; engines.dsh >=0.2.1-rc.2 admits 0.3.0-rc.4. Upstream COMPAT-VERSIONS only audits through 0.2.2-rc.1, so hosts claim rests on isolated runtime validation rather than an upstream 0.3.0 declaration."
+  "dsh-ptc-python-win": {
+    note: "No engines.dsh or DSH peer declaration (engines.node >=20 only); Windows CPython runtime provider that ships a ptc-python preset patch; mounted on 0.3.0-rc.4 in this profile and validated in isolation."
   }
 };
 

@@ -2,14 +2,14 @@
   "manifestVersion": 6,
   "type": "profile",
   "name": "better-deepseek-harness-codex",
-  "version": "3.3.1",
+  "version": "3.3.2",
   "displayName": {
     "zh-CN": "更好的 deepseek harness（codex 风格）",
     "en-US": "Better DeepSeek Harness (Codex Style)"
   },
   "description": {
-    "zh-CN": "面向 Coding 用户的 DSH 整合包（离线版）。基于 DSH 0.3.0-rc.4，挂载 11 个插件（含 dsh-flash-presets 精简预设与计划模式、dsh-rea 1.6.1 REA MCP 桥接）；插件本体与运行依赖全部随包内嵌，导入时不联网。",
-    "en-US": "Offline DSH modpack for coding workflows, based on DSH 0.3.0-rc.4. Eleven plugins ship inside the package (including dsh-flash-presets lean presets and plan mode, plus dsh-rea 1.6.1 for the REA MCP bridge) with their runtime dependencies bundled; importing needs no network."
+    "zh-CN": "面向 Coding 用户的 DSH 整合包（离线版）。基于 DSH 0.3.0-rc.4，挂载 11 个插件（含 dsh-flash-presets 精简预设与计划模式、dsh-ptc-python-win 0.1.0 Windows CPython PTC 运行时、cremator-dsh 0.2.7 三层上下文管理）；插件本体与运行依赖全部随包内嵌，导入时不联网。",
+    "en-US": "Offline DSH modpack for coding workflows, based on DSH 0.3.0-rc.4. Eleven plugins ship inside the package (including dsh-flash-presets lean presets and plan mode, plus dsh-ptc-python-win 0.1.0 for a Windows CPython PTC runtime and cremator-dsh 0.2.7 for three-tier context management) with their runtime dependencies bundled; importing needs no network."
   },
   "author": "yukitakasama",
   "category": "coding",
@@ -36,10 +36,10 @@
     "billion-context",
     "dsh-windows-mcp",
     "dsh-whale-widget",
-    "dsh-context",
+    "cremator-dsh",
     "dsh-blender-plugin",
     "@nanmicoder/dsh-agent-teams",
-    "dsh-rea"
+    "dsh-ptc-python-win"
   ],
   "dependencies": {
     "dshmarket": "1.88.5",
@@ -49,10 +49,10 @@
     "billion-context": "0.1.219",
     "dsh-windows-mcp": "0.2.22",
     "dsh-whale-widget": "0.4.2",
-    "dsh-context": "0.97.0",
+    "cremator-dsh": "0.2.7",
     "dsh-blender-plugin": "3.1.0-alpha.1",
     "@nanmicoder/dsh-agent-teams": "0.1.34",
-    "dsh-rea": "1.6.1"
+    "dsh-ptc-python-win": "0.1.0"
   },
   "vendored": {
     "dshmarket": {
@@ -97,11 +97,11 @@
       "size": 5699580,
       "sha256": "340fe42d7d1c9eed904e54c8973f304472b8600af5eb90416205ed78ad588a4a"
     },
-    "dsh-context": {
-      "path": "vendor/dsh-context-0.97.0.tgz",
-      "version": "0.97.0",
-      "size": 1519191,
-      "sha256": "c14f2d152040f30ab317a001ee4f920419d5d2daf5ea8d60ba61849341bebf59"
+    "cremator-dsh": {
+      "path": "vendor/cremator-dsh-0.2.7.tgz",
+      "version": "0.2.7",
+      "size": 420054,
+      "sha256": "0d2ca714092a2873ca3ccc0736d5c17b380b0581330de11052997b56e889d488"
     },
     "dsh-blender-plugin": {
       "path": "vendor/dsh-blender-plugin-3.1.0-alpha.1.tgz",
@@ -115,11 +115,11 @@
       "size": 5409709,
       "sha256": "b45c8fcf82950dd6e69bae7980d07dd339506c4c2f3f27b99991891bd171fdc1"
     },
-    "dsh-rea": {
-      "path": "vendor/dsh-rea-1.6.1.tgz",
-      "version": "1.6.1",
-      "size": 39978,
-      "sha256": "3dfede63d7b83158501fdd0ad5fdd05d3054ad2dd7a9673941d641ea578008c5"
+    "dsh-ptc-python-win": {
+      "path": "vendor/dsh-ptc-python-win-0.1.0.tgz",
+      "version": "0.1.0",
+      "size": 30953,
+      "sha256": "ed54e0465a7ec3c41f6aa57046c84e70b07147a5248426acfa97bca200317088"
     }
   }
 }

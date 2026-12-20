@@ -3,10 +3,20 @@
 [English](README.en.md) | 简体中文
 
 面向 **Coding 用户**的 DeepSeek Harness 整合包，向 Codex 的风格与功能看齐。
-基座 **DSH 0.3.0-rc.4**，当前版本 **3.3.1**（正式版 / GitHub Latest）。
+基座 **DSH 0.3.0-rc.4**，当前版本 **3.3.2**（正式版 / GitHub Latest）。
 
 > 整合包标识 `better-deepseek-harness-codex`（仓库名 / `.dspack` 前缀 / profile 名）。
 > 社区整合包，非 DeepSeek 官方产品。
+
+## 3.3.2
+
+- **插件清单调整（仍为 11 个）**：移除 `dsh-context@0.97.0` 与 `dsh-rea@1.6.1`；新增 `dsh-ptc-python-win@0.1.0` 与 `cremator-dsh@0.2.7`。其余 9 个插件版本与基座 DSH `0.3.0-rc.4` 不变，`billion-context@0.1.219` 仍在清单内。
+- **新增 `dsh-ptc-python-win@0.1.0`**（[yukitakasama/dsh-ptc-python-win](https://github.com/yukitakasama/dsh-ptc-python-win)，npm 已发布）：Windows 专用 CPython PTC 运行时 provider，把 `run_code` 程序语言由 TypeScript 换成 Python，工具以 `await tools.name({...})` 调用，新增 `ptc-python` agent 预设与 GUI 的 `python` 标签/高亮。只声明 `engines.node >=20`，无 `engines.dsh` 或 DSH peer。使用前提：仅 Windows、本机有可用的 CPython 解释器；不提供文件沙箱约束（`sandboxMode` 为 `undefined`），每次 `run_code` 新起进程、无 REPL 状态；上游预设禁用了依赖 TypeScript 运行时的 `workflow-ptc` / `tool-workflow`。
+- **新增 `cremator-dsh@0.2.7`**（[zman406986/Agent-Memory-CREMATOR](https://github.com/zman406986/Agent-Memory-CREMATOR)，npm `latest`）：三层上下文管理——T1 模型引导的可逆裁剪、T2 零调用按时间折叠、T3 缓存前缀摘要兜底；通过 `dsh.bundle.patch` 挂载 `cremator` / `cremator-client` 两行。`package.json` 无 `engines.dsh`，仅声明可选 peer `@deepseek-ai/dsh >=0.0.0-0`，`engines.node >=22.16.0 <23.0.0 || >=24.0.0`。上游 `main` 上已有未发布 npm 的 0.2.8 提交（无同名 tag/发行包、仓库不含 `dist`），本包只使用已发布的 npm 精确版本 0.2.7。**需知悉**：v3.2.1 曾因上游早期版本的压缩问题将它换出，本版按需求重新纳入 0.2.7；本包只验证安装、依赖解析与配置组合，不对上下文压缩效果作运行时认证。
+- **离线版打包**：`dsh-ptc-python-win-0.1.0.tgz` 为 30,953 字节、无运行时依赖；`cremator-dsh-0.2.7.tgz` 为 420,054 字节，内嵌 `@cremator/core@0.2.7`、`@deepseek-ai/schemastery@3.20.1`、`@deepseek-ai/cosmokit@1.10.1`、`@standard-schema/spec@1.1.0`，包内 `dependencies` 已清空。11 个插件全部为自包含 vendored tarball；`vendor/dsh-context-0.97.0.tgz` 与 `vendor/dsh-rea-1.6.1.tgz` 已删除。本地构建 `better-deepseek-harness-codex-3.3.2.dspack` 实测 62,809,037 字节（约 62.8 MB / 59.9 MiB），`.dspack` v4 + manifest v6。
+- **在线版同步**：在线版也为 **3.3.2**，11 个插件全部是 npm 精确版本（0 个 GitHub 固定 commit 依赖），`.dspack` v3 + manifest v5、无 `vendor/`，本地构建 2,813 字节（约 2.8 KB）。`github:Fanqi89/dsh-rea` 坐标、`dsh-context` 与 `dsh-rea` 均已从清单移除；`minimumReleaseAgeExclude` 逐条登记全部 11 个精确版本。导入只需访问 npm registry（npmmirror 可整体替代，不再需要 GitHub）。
+- **验证**：见下方「兼容性与验证状态」。`node docs/compat-check.cjs` 通过（11 个插件、0 失败、0 已知不兼容警告）；运行时 `evaluatePluginCompatibility` 对两个新 tarball 的 `package.json` 均返回 `undefined`（无未满足要求）。
+- **发布状态**：正式版通道（不列入 `docs/prerelease-versions.txt`），由仓库 Release 工作流发布为 [GitHub Release v3.3.2（Latest）](https://github.com/yukitakasama/better-deepseek-harness-codex/releases/tag/v3.3.2)，随附离线与在线 `.dspack` 及各自 `.sha256` sidecar 共四个资产。
 
 ## 3.3.1
 
@@ -38,21 +48,24 @@
 | `billion-context` | 0.1.219 | 上下文压缩：小窗口、省 token、支持超长会话（ranxianglei/billion-context） |
 | `dsh-windows-mcp` | 0.2.22 | Windows 桌面自动化：内置 MCP 客户端桥接 Windows-MCP |
 | `dsh-whale-widget` | 0.4.2 | 界面右下角的 DeepSeek 余额鲸鱼挂件 |
-| `dsh-context` | 0.97.0 | 上下文洞察：组成、演进与多 Agent 协作 |
+| `cremator-dsh` | 0.2.7 | 三层上下文管理（CREMATOR）：T1 可逆裁剪、T2 按时间折叠、T3 摘要兜底（Agent-Memory-CREMATOR；npm 精确版本；不认证压缩质量） |
 | `dsh-blender-plugin` | 3.1.0-alpha.1 | Blender 直连：15 个模型工具驱动 GUI / 无头 Blender |
 | `@nanmicoder/dsh-agent-teams` | 0.1.34 | Agent Teams 多智能体协作：任务分配、并行执行、团队通信 |
-| `dsh-rea` | 1.6.1 | REA（Reverse Engineer Anything）MCP 桥接：经 `dsh-mcp-client` 接入本地 REA，提供 `mcp__rea__*` 工具与 `reverse-engineer-anything` 技能（离线版内嵌 `vendor/` tarball；在线版从 GitHub 固定 commit 获取；REA 引擎需首次启用前预装或联网获取） |
+| `dsh-ptc-python-win` | 0.1.0 | Windows CPython PTC 运行时：`run_code` 程序改用 Python、工具以 `await tools.name({...})` 调用，新增 `ptc-python` 预设（仅 Windows，需本机 CPython） |
 
 ## 兼容性与验证状态
 
-**明确声明支持 / 兼容 0.3.0 线（已升级或新增）**
+**明确声明支持 / 兼容 0.3.0 线（已升级或已声明范围）**
 
-- `dsh-better-sidebar@0.35.1`：`engines.dsh >=0.3.0-rc.1 <0.4.0`，全部 `@deepseek-ai/dsh-*` peer 为 `^0.3.0-rc.1`；上一版在 0.2.2-rc.5 上会被启动时跳过的问题，本版随基座升级消失。
-- `dsh-context@0.97.0`：`engines.dsh` 含 `>=0.3.0-rc.2`，`dsh.compatibility.dshReleases` 标注 `0.3.0-rc.2+` 为 compatible。
-- `dsh-mobile-plugin@0.5.204`、`dshmarket@1.88.5`：peer 范围追加 `^0.3.0-alpha.1` / `^0.3.0-0`。
+- `dsh-better-sidebar@0.35.1`：`engines.dsh >=0.3.0-rc.1 <0.4.0`，全部 `@deepseek-ai/dsh-*` peer 为 `^0.3.0-rc.1`。
+- `dsh-mobile-plugin@0.5.204`、`dshmarket@1.88.5`：peer 范围含 `^0.3.0-alpha.1` / `^0.3.0-0`。
 - `dsh-flash-presets@0.4.2`：上游 `docs/版本与兼容性.md` 记录 0.3.0-alpha.1 / 0.3.0-rc.1 / 0.3.0-rc.2 均已验证。
 - `@nanmicoder/dsh-agent-teams@0.1.34`：上游 `compatibility.json` 把 `0.3.0-rc.1` 列为 preview host（推荐宿主仍是 0.2.2-rc.5）。
-- `dsh-rea@1.6.1`：`engines.dsh >=0.2.1-rc.2`（覆盖 0.3.0-rc.4），可选 peer `@deepseek-ai/dsh-mcp-client >=0.2.1-rc.2`；上游 `docs/COMPAT-VERSIONS.md` 只审计到 `0.2.2-rc.1`，没有 0.3.0 线的上游声明，本版以该 engine 范围及隔离实测纳入（运行时兼容性求值无未满足要求；离线与在线隔离 profile 的 `--dump-config` 均成功并含 `rea-mcp`）。离线版内嵌 tarball，在线版以同一 GitHub commit 获取；REA 引擎本身不随包提供。
+
+**本版新增插件（需知悉）**
+
+- `cremator-dsh@0.2.7`：无 `engines.dsh`；唯一 DSH 声明是可选 peer `@deepseek-ai/dsh >=0.0.0-0`（覆盖 `0.3.0-rc.4`），`engines.node >=22.16.0 <23.0.0 || >=24.0.0`。上游 README 的基准数据基于较早的 DSH 0.2.3；本版依据该 peer 范围与本环境隔离实测纳入（运行时兼容性求值无未满足要求；离线/在线 `--dump-config` 均组合出 `cremator` 与 `cremator-client`）。v3.2.1 曾因上游早期版本的压缩问题将它换出，本版按需求重新纳入 npm 最新的 0.2.7（上游 `main` 的 0.2.8 尚未发布 npm，也未附构建产物）；**本包只验证安装、依赖解析与配置组合，不对上下文压缩效果作运行时认证**。
+- `dsh-ptc-python-win@0.1.0`：Windows 专用 CPython PTC 运行时 provider（`run_code` 程序改用 Python，工具以 `await tools.name({...})` 调用，新增 `ptc-python` agent 预设与 GUI 的 `python` 标签/高亮）。只声明 `engines.node >=20`，无 `engines.dsh` 或 DSH peer；`compat-check` 记为 INFO，本环境运行时求值返回 `undefined`（无未满足要求），隔离 profile 的 `--dump-config` 成功并含 `preset-ptc-python` 与 `ptc-python-client`。使用前提：Windows、本机有可用的 CPython 解释器；不提供文件沙箱约束（`sandboxMode` 为 `undefined`），每次 `run_code` 新起进程、无 REPL 状态；上游预设禁用了依赖 TypeScript 运行时的 `workflow-ptc` / `tool-workflow`。
 
 **上游没有 0.3.0 适配版本、故保留当前版本（需知悉）**
 
@@ -63,11 +76,11 @@
 
 **验证**
 
-- 隔离临时 `DSH_HOME`：DSH 0.3.0-rc.4 CLI 将 11 个 vendor tarball 以本地 `file:` 离线安装成功（退出码 0）；按清单 13 层 bundle 顺序执行 `--dump-config` 退出码 0，组合出 249 条配置项，含 `rea-mcp` 与默认禁用的 `rea-linux`。仅做安装与配置组合，未启动或下载 REA 引擎。
-- `node docs/compat-check.cjs` 通过（11 个插件、0 失败、0 已知不兼容警告）；运行时 `evaluatePluginCompatibility` 对 `dsh-rea-1.6.1.tgz` 内的 `package.json` 返回 `undefined`（无未满足要求）；从该 tarball 执行 `npm install --offline` 成功（1 个包、无运行时依赖）。
-- 本地校验 `vendor/` 每个 tarball 的 size/sha256 与 manifest 一致、内嵌文件与源码一致，并构建 `better-deepseek-harness-codex-3.3.1.dspack`（63,909,883 字节，11 个 vendored，SHA-256 `b578c0f2e7cd7c408a2d9d4f00f114293c0ab50982f591e920491b550f6d54b9`，64 字节 sidecar 一致）。本地静态/容器校验不等于逐个插件的运行时认证。
-- 在线版构建成功（`better-deepseek-harness-codex-3.3.1-online.dspack`，2,853 字节，manifest v5 / `.dspack` v3，恰含 `dspack.json` 与 4 份 profile 文件，无 `vendor/`；11 个依赖 = 10 个 npm 精确版本 + 1 个 GitHub 固定 commit）。ZIP 内 profile 文件与 `online/` 源字节一致；sha256 sidecar 为 64 字节无换行并与当次构建匹配。
-- 隔离临时 `DSH_HOME` 中解出在线容器、以 pnpm 11.21.0 安装：退出码 0，共 128 个包；lockfile 中 `dsh-rea@1.6.1` 来自 `git+https://github.com/Fanqi89/dsh-rea.git#f0af7f9bec0d27880b678e116f00889a73c4d4d4`，其余 10 个来自 npm。随后 DSH 0.3.0-rc.4 CLI 对同一隔离 online profile 执行 `--dump-config` 退出码 0，组合出 249 条配置项，含 `rea-mcp` 与默认禁用的 `rea-linux`，13 层顺序末尾为 `dsh-rea`。该验证实际联网访问 npm 与 GitHub；只做安装/配置组合，未启动或下载 REA 引擎。
+- 隔离临时 `DSH_HOME`（离线）：冷 pnpm store 下 `pnpm install --offline`（依赖全部为本地 `file:` vendor tarball）退出码 0，+11 个包（10.5s）；DSH 0.3.0-rc.4 CLI 按 manifest 的 13 个 bundle 顺序执行 `--dump-config`：退出码 0、stderr 0 行、stdout 2,307 行，组合出 250 条顶层配置项（以 `- id:` 行计），含 `cremator`、`cremator-client`、`preset-ptc-python`、`ptc-python-client`，不含 `dsh-context`、`dsh-rea`、`rea-mcp`、`rea-linux`。只验证安装与配置组合，未启动 Python 程序、未验证压缩行为。
+- `node docs/compat-check.cjs` 通过（11 个插件、0 失败、0 已知不兼容警告）；DSH 运行时 `evaluatePluginCompatibility` 对 `dsh-ptc-python-win-0.1.0.tgz` 与 `cremator-dsh-0.2.7.tgz` 内的 `package.json` 均返回 `undefined`（无未满足要求）。
+- 本地校验 `vendor/` 每个 tarball 的 size/sha256 与 manifest 一致；`dsh-ptc-python-win-0.1.0.tgz` 为 30,953 字节、无运行时依赖，`cremator-dsh-0.2.7.tgz` 为 420,054 字节、内嵌 `@cremator/core@0.2.7` / `@deepseek-ai/schemastery@3.20.1` / `@deepseek-ai/cosmokit@1.10.1` / `@standard-schema/spec@1.1.0`。本地构建 `better-deepseek-harness-codex-3.3.2.dspack`：62,809,037 字节（约 62.8 MB / 59.9 MiB），11 个 vendored，`.dspack` v4 + manifest v6，SHA-256 `b759637f5bdb14832b1a094a22179fa97b5665fefa448792d4735ca381689f26`，64 字节 sidecar 与之一致。本地静态/容器校验不等于逐个插件的运行时认证。
+- 在线版本地构建 `better-deepseek-harness-codex-3.3.2-online.dspack`：2,813 字节，`.dspack` v3 + manifest v5，ZIP 恰含 `dspack.json` 与 4 份 profile 文件，无 `vendor/`；11 个依赖全部为 npm 精确版本、0 个 GitHub 坐标，ZIP 内 profile 文件与 `online/` 源字节一致；SHA-256 `346cb7fc6a7d3a9e8149102665cadc6e21a7244b1e02903c09b67d8b349ec42e`，64 字节 sidecar 与之一致。
+- 隔离临时 `DSH_HOME`（在线）：解出在线 `.dspack` 后以冷 store 执行 pnpm 11.21.0 安装，退出码 0（+131 个包，12.1s）；lockfile 记录 `cremator-dsh@0.2.7`、`@cremator/core@0.2.7`、`dsh-ptc-python-win@0.1.0`，`git+` 条目为 0。同一隔离 profile 上 DSH 0.3.0-rc.4 CLI `--dump-config`：退出码 0、stderr 0 行、250 条顶层配置项，13 个 bundle 顺序末尾为 `dsh-ptc-python-win`。本次在线安装只访问 npm registry（npmjs，两个新包亦确认存在于 npmmirror 且 integrity 相同），不访问 GitHub；只做安装与配置组合验证。
 
 ## 安装
 
@@ -83,23 +96,24 @@ dsh --profile better-deepseek-harness-codex
 
 ## 在线版（非离线）
 
-除本页描述的离线包外，仓库还提供**在线版**源文件（[`online/`](online/README.md)）：在线版同样为 **3.3.1**
-（manifest v5 / `.dspack` v3），包体约 3 KB（本地构建实测 2,853 字节），记录 11 个插件的精确版本与来源：
-10 个 npm 精确版本，加上以 GitHub 完整 commit 固定的 `dsh-rea`。
+除本页描述的离线包外，仓库还提供**在线版**源文件（[`online/`](online/README.md)）：在线版同样为 **3.3.2**
+（manifest v5 / `.dspack` v3），本地构建实测 2,813 字节（约 2.8 KB），记录 11 个插件的精确版本与来源：
+**11 个全部为 npm 精确版本，没有 GitHub 固定 commit 依赖**——`dsh-rea` 已随本版移除，`cremator-dsh@0.2.7`
+与 `dsh-ptc-python-win@0.1.0` 均已发布到 npm。
 
-在线源 `online/manifest.json` 声明 `"github:Fanqi89/dsh-rea": "f0af7f9bec0d27880b678e116f00889a73c4d4d4"`，
-PackForge 映射为 `online/package.json` 的 `"dsh-rea": "github:Fanqi89/dsh-rea#f0af7f9bec0d27880b678e116f00889a73c4d4d4"`。
+`online/manifest.json` 的 `dependencies` 直接写 11 个包名到精确版本（如 `"cremator-dsh": "0.2.7"`、
+`"dsh-ptc-python-win": "0.1.0"`），`online/package.json` 的 `dependencies` 与之相同；
+`online/pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude` 逐条登记全部 11 个版本。
 `.dspack` v3 仅含 `dspack.json` 与 4 份 profile 文件，不内嵌 `vendor/`；
-导入时 10 个 npm 插件从 registry 下载，`dsh-rea` 从 GitHub 拉取，因此需要同时访问 npm 与 GitHub。
+导入时只需访问 npm registry（本次验证仅访问 npm，未访问 GitHub；npmmirror 可直接替代）。
 
 ```bash
 python3 scripts/build-dspack-online.py . dist
-# dist/better-deepseek-harness-codex-3.3.1-online.dspack
+# dist/better-deepseek-harness-codex-3.3.2-online.dspack
 ```
 
-- 在线版 3.3.1 为 10 个 npm 插件 + 1 个 GitHub 固定 commit 插件，版本与离线版一致；不含 `vendor/`。
-- 导入需要能访问 npm 与 GitHub；国内可用 npmmirror（`https://registry.npmmirror.com`）替代 npm 访问，但它不代理 GitHub。
-- `dsh-rea` 只是 MCP 桥接配置，不含 REA 引擎；首次启用前需准备 `~/.rea/dsh/agents/6.9.0` 或允许联网获取。
+- 在线版 3.3.2 为 11 个 npm 精确版本插件，版本与离线版一致；不含 `vendor/`，无需访问 GitHub。
+- 两个新包 `cremator-dsh@0.2.7`、`dsh-ptc-python-win@0.1.0` 已确认在 npm 与 npmmirror 均存在且 integrity 一致。
 - 详情与来源表见 [`online/README.md`](online/README.md)。
 
 ## v3.2.0-pre.2 变更说明
