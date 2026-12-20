@@ -165,8 +165,8 @@ jobs:
           if "vendored" in packed or "offline" in packed:
               raise SystemExit("online manifest must not declare vendored/offline content")
           dependencies = packed.get("dependencies")
-          if not isinstance(dependencies, dict) or len(dependencies) != 11:
-              raise SystemExit("online manifest must declare 11 plugin dependencies")
+          if not isinstance(dependencies, dict) or len(dependencies) != 13:
+              raise SystemExit("online manifest must declare 13 third-party plugin dependencies")
           expected_pkg_deps = {}
           npm_count = 0
           git_count = 0
@@ -183,12 +183,18 @@ jobs:
                       raise SystemExit(f"npm dependency is not an exact version: {coord}={pin}")
                   expected_pkg_deps[coord] = pin
                   npm_count += 1
-          if (npm_count, git_count) != (11, 0):
-              raise SystemExit(f"expected eleven npm plugins and no GitHub-pinned dependency, got npm={npm_count} git={git_count}")
-          for required in ("cremator-dsh", "dsh-ptc-python-win", "billion-context"):
-              if required not in expected_pkg_deps:
-                  raise SystemExit(f"online manifest is missing required plugin {required}")
-          for removed in ("dsh-context", "dsh-rea"):
+          if (npm_count, git_count) != (13, 0):
+              raise SystemExit(f"expected thirteen npm plugins and no GitHub-pinned dependency, got npm={npm_count} git={git_count}")
+          required_plugins = (
+              "dshmarket", "dsh-flash-presets", "dsh-mobile-plugin", "dsh-better-sidebar",
+              "billion-context", "dsh-windows-mcp", "dsh-whale-widget", "dsh-context",
+              "dsh-blender-plugin", "@nanmicoder/dsh-agent-teams", "dsh-ci-diet",
+              "dsh-approval-consult", "dsh-codinput",
+          )
+          missing_plugins = [name for name in required_plugins if name not in expected_pkg_deps]
+          if missing_plugins:
+              raise SystemExit(f"online manifest is missing required plugins: {missing_plugins}")
+          for removed in ("dsh-timekeeper", "dsh-rea", "cremator-dsh", "dsh-ptc-python-win"):
               if removed in expected_pkg_deps:
                   raise SystemExit(f"online manifest must not contain removed plugin {removed}")
           if packed_package.get("dependencies") != expected_pkg_deps:

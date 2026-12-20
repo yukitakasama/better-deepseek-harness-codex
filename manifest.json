@@ -8,8 +8,8 @@
     "en-US": "Better DeepSeek Harness (Codex Style)"
   },
   "description": {
-    "zh-CN": "面向 Coding 用户的 DSH 整合包（离线版）。基于 DSH 0.3.0-rc.4，挂载 11 个插件（含 dsh-flash-presets 精简预设与计划模式、dsh-ptc-python-win 0.1.0 Windows CPython PTC 运行时、cremator-dsh 0.2.7 三层上下文管理）；插件本体与运行依赖全部随包内嵌，导入时不联网。",
-    "en-US": "Offline DSH modpack for coding workflows, based on DSH 0.3.0-rc.4. Eleven plugins ship inside the package (including dsh-flash-presets lean presets and plan mode, plus dsh-ptc-python-win 0.1.0 for a Windows CPython PTC runtime and cremator-dsh 0.2.7 for three-tier context management) with their runtime dependencies bundled; importing needs no network."
+    "zh-CN": "面向 Coding 用户的 DSH 整合包（离线版）。基于 DSH 0.3.0-rc.4，挂载 13 个第三方插件（含 dsh-flash-presets 精简预设与计划模式、dsh-mobile-plugin 0.5.207、dsh-context 0.97.0 上下文洞察，以及 dsh-ci-diet 0.44.0、dsh-approval-consult 1.5.1、dsh-codinput 0.7.2）；插件本体与运行依赖全部随包内嵌，导入时不联网。",
+    "en-US": "Offline DSH modpack for coding workflows, based on DSH 0.3.0-rc.4. Thirteen third-party plugins ship inside the package (including dsh-flash-presets lean presets and plan mode, dsh-mobile-plugin 0.5.207, dsh-context 0.97.0 context insight, plus dsh-ci-diet 0.44.0, dsh-approval-consult 1.5.1 and dsh-codinput 0.7.2) with their runtime dependencies bundled; importing needs no network."
   },
   "author": "yukitakasama",
   "category": "coding",
@@ -33,26 +33,40 @@
     "dsh-flash-presets",
     "dsh-mobile-plugin",
     "dsh-better-sidebar",
-    "billion-context",
     "dsh-windows-mcp",
     "dsh-whale-widget",
-    "cremator-dsh",
+    "dsh-context",
     "dsh-blender-plugin",
     "@nanmicoder/dsh-agent-teams",
-    "dsh-ptc-python-win"
+    "@deepseek-ai/dsh-timeline",
+    "@deepseek-ai/dsh-experimental-terminal-bundle",
+    "@deepseek-ai/dsh-experimental-session-titles-bundle",
+    "@deepseek-ai/dsh-experimental-cot-translation-bundle",
+    "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+    "@deepseek-ai/dsh-experimental-badge-skill-bundle",
+    "@deepseek-ai/dsh-experimental-auto-review",
+    "@deepseek-ai/dsh-experimental-forge-bundle",
+    "@deepseek-ai/dsh-session-auto-resume",
+    "@deepseek-ai/dsh-client-ui-connectors",
+    "billion-context",
+    "dsh-ci-diet",
+    "dsh-approval-consult",
+    "dsh-codinput"
   ],
   "dependencies": {
     "dshmarket": "1.88.5",
     "dsh-flash-presets": "0.4.2",
-    "dsh-mobile-plugin": "0.5.204",
+    "dsh-mobile-plugin": "0.5.207",
     "dsh-better-sidebar": "0.35.1",
     "billion-context": "0.1.219",
     "dsh-windows-mcp": "0.2.22",
     "dsh-whale-widget": "0.4.2",
-    "cremator-dsh": "0.2.7",
+    "dsh-context": "0.97.0",
     "dsh-blender-plugin": "3.1.0-alpha.1",
     "@nanmicoder/dsh-agent-teams": "0.1.34",
-    "dsh-ptc-python-win": "0.1.0"
+    "dsh-ci-diet": "0.44.0",
+    "dsh-approval-consult": "1.5.1",
+    "dsh-codinput": "0.7.2"
   },
   "vendored": {
     "dshmarket": {
@@ -68,10 +82,10 @@
       "sha256": "7370d830a1edb5c2dfe9fb8b1b9dc76d4734cd7000adfe2d754ef96185d17b98"
     },
     "dsh-mobile-plugin": {
-      "path": "vendor/dsh-mobile-plugin-0.5.204.tgz",
-      "version": "0.5.204",
-      "size": 13437914,
-      "sha256": "3af3623b0520d1d6def38da97289d708f1b821e40df4e9dfecc5d6820c257d8e"
+      "path": "vendor/dsh-mobile-plugin-0.5.207.tgz",
+      "version": "0.5.207",
+      "size": 13449015,
+      "sha256": "ea2af5f5b8969e66158b3e9134df65c3fbcab822a31f49229107144c640f4a7c"
     },
     "dsh-better-sidebar": {
       "path": "vendor/dsh-better-sidebar-0.35.1.tgz",
@@ -97,11 +111,11 @@
       "size": 5699580,
       "sha256": "340fe42d7d1c9eed904e54c8973f304472b8600af5eb90416205ed78ad588a4a"
     },
-    "cremator-dsh": {
-      "path": "vendor/cremator-dsh-0.2.7.tgz",
-      "version": "0.2.7",
-      "size": 420054,
-      "sha256": "0d2ca714092a2873ca3ccc0736d5c17b380b0581330de11052997b56e889d488"
+    "dsh-context": {
+      "path": "vendor/dsh-context-0.97.0.tgz",
+      "version": "0.97.0",
+      "size": 1519191,
+      "sha256": "30adc459903b8ae7809c716e04079dd98354df334755d1358cf06048d0096330"
     },
     "dsh-blender-plugin": {
       "path": "vendor/dsh-blender-plugin-3.1.0-alpha.1.tgz",
@@ -115,11 +129,23 @@
       "size": 5409709,
       "sha256": "b45c8fcf82950dd6e69bae7980d07dd339506c4c2f3f27b99991891bd171fdc1"
     },
-    "dsh-ptc-python-win": {
-      "path": "vendor/dsh-ptc-python-win-0.1.0.tgz",
-      "version": "0.1.0",
-      "size": 30953,
-      "sha256": "ed54e0465a7ec3c41f6aa57046c84e70b07147a5248426acfa97bca200317088"
+    "dsh-ci-diet": {
+      "path": "vendor/dsh-ci-diet-0.44.0.tgz",
+      "version": "0.44.0",
+      "size": 1309497,
+      "sha256": "d57b316c4073d5cf901f2a94b7d4617f785631990dcea5af997a1bc02c859c80"
+    },
+    "dsh-approval-consult": {
+      "path": "vendor/dsh-approval-consult-1.5.1.tgz",
+      "version": "1.5.1",
+      "size": 155485,
+      "sha256": "c9e08a432daa6d1e2c71fece59bec93ba9aae4494848b8d6ede3cf03a3e01e8c"
+    },
+    "dsh-codinput": {
+      "path": "vendor/dsh-codinput-0.7.2.tgz",
+      "version": "0.7.2",
+      "size": 1753336,
+      "sha256": "35289ab33da476668c486c82686177889600f46fa3f90446b0d5b5866cbd24ff"
     }
   }
 }

@@ -4,15 +4,17 @@
   "dependencies": {
     "dshmarket": "1.88.5",
     "dsh-flash-presets": "0.4.2",
-    "dsh-mobile-plugin": "0.5.204",
+    "dsh-mobile-plugin": "0.5.207",
     "dsh-better-sidebar": "0.35.1",
     "billion-context": "0.1.219",
     "dsh-windows-mcp": "0.2.22",
     "dsh-whale-widget": "0.4.2",
-    "cremator-dsh": "0.2.7",
+    "dsh-context": "0.97.0",
     "dsh-blender-plugin": "3.1.0-alpha.1",
     "@nanmicoder/dsh-agent-teams": "0.1.34",
-    "dsh-ptc-python-win": "0.1.0"
+    "dsh-ci-diet": "0.44.0",
+    "dsh-approval-consult": "1.5.1",
+    "dsh-codinput": "0.7.2"
   },
   "dsh": {
     "profile": {
@@ -23,13 +25,25 @@
         "dsh-flash-presets",
         "dsh-mobile-plugin",
         "dsh-better-sidebar",
-        "billion-context",
         "dsh-windows-mcp",
         "dsh-whale-widget",
-        "cremator-dsh",
+        "dsh-context",
         "dsh-blender-plugin",
         "@nanmicoder/dsh-agent-teams",
-        "dsh-ptc-python-win"
+        "@deepseek-ai/dsh-timeline",
+        "@deepseek-ai/dsh-experimental-terminal-bundle",
+        "@deepseek-ai/dsh-experimental-session-titles-bundle",
+        "@deepseek-ai/dsh-experimental-cot-translation-bundle",
+        "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+        "@deepseek-ai/dsh-experimental-badge-skill-bundle",
+        "@deepseek-ai/dsh-experimental-auto-review",
+        "@deepseek-ai/dsh-experimental-forge-bundle",
+        "@deepseek-ai/dsh-session-auto-resume",
+        "@deepseek-ai/dsh-client-ui-connectors",
+        "billion-context",
+        "dsh-ci-diet",
+        "dsh-approval-consult",
+        "dsh-codinput"
       ]
     }
   }

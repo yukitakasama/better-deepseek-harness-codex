@@ -8,8 +8,8 @@
     "en-US": "Better DeepSeek Harness (Codex Style, Online)"
   },
   "description": {
-    "zh-CN": "面向 Coding 用户的 DSH 整合包（在线版）。基于 DSH 0.3.0-rc.4，挂载 11 个插件（含 dsh-flash-presets 精简预设与计划模式、dsh-ptc-python-win 0.1.0 Windows CPython PTC 运行时、cremator-dsh 0.2.7 三层上下文管理）；包内只记录插件清单与 npm 精确版本，导入时由启动器从 npm registry 下载并安装，不内嵌 vendor tarball。",
-    "en-US": "Online DSH modpack for coding workflows, based on DSH 0.3.0-rc.4. Eleven plugins ship inside the profile (including dsh-flash-presets lean presets and plan mode, plus dsh-ptc-python-win 0.1.0 for a Windows CPython PTC runtime and cremator-dsh 0.2.7 for three-tier context management). The pack records only the plugin list and exact npm versions; on import the launcher downloads and installs them from the npm registry, with no vendored tarballs."
+    "zh-CN": "面向 Coding 用户的 DSH 整合包（在线版）。基于 DSH 0.3.0-rc.4，挂载 13 个第三方插件（含 dsh-flash-presets 精简预设与计划模式、dsh-mobile-plugin 0.5.207、dsh-context 0.97.0 上下文洞察，以及 dsh-ci-diet 0.44.0、dsh-approval-consult 1.5.1、dsh-codinput 0.7.2）；包内只记录插件清单、npm 精确版本与 DSH 内置 bundle，导入时由启动器从 npm registry 下载并安装，不内嵌 vendor tarball，也不依赖 GitHub。",
+    "en-US": "Online DSH modpack for coding workflows, based on DSH 0.3.0-rc.4. It mounts thirteen third-party plugins (including dsh-flash-presets lean presets and plan mode, dsh-mobile-plugin 0.5.207, dsh-context 0.97.0 context insight, plus dsh-ci-diet 0.44.0, dsh-approval-consult 1.5.1 and dsh-codinput 0.7.2) alongside the built-in DSH bundles. The pack records only the plugin list and exact npm versions; on import the launcher downloads and installs them from the npm registry, with no vendored tarballs and no GitHub dependency."
   },
   "author": "yukitakasama",
   "category": "coding",
@@ -33,25 +33,39 @@
     "dsh-flash-presets",
     "dsh-mobile-plugin",
     "dsh-better-sidebar",
-    "billion-context",
     "dsh-windows-mcp",
     "dsh-whale-widget",
-    "cremator-dsh",
+    "dsh-context",
     "dsh-blender-plugin",
     "@nanmicoder/dsh-agent-teams",
-    "dsh-ptc-python-win"
+    "@deepseek-ai/dsh-timeline",
+    "@deepseek-ai/dsh-experimental-terminal-bundle",
+    "@deepseek-ai/dsh-experimental-session-titles-bundle",
+    "@deepseek-ai/dsh-experimental-cot-translation-bundle",
+    "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+    "@deepseek-ai/dsh-experimental-badge-skill-bundle",
+    "@deepseek-ai/dsh-experimental-auto-review",
+    "@deepseek-ai/dsh-experimental-forge-bundle",
+    "@deepseek-ai/dsh-session-auto-resume",
+    "@deepseek-ai/dsh-client-ui-connectors",
+    "billion-context",
+    "dsh-ci-diet",
+    "dsh-approval-consult",
+    "dsh-codinput"
   ],
   "dependencies": {
     "dshmarket": "1.88.5",
     "dsh-flash-presets": "0.4.2",
-    "dsh-mobile-plugin": "0.5.204",
+    "dsh-mobile-plugin": "0.5.207",
     "dsh-better-sidebar": "0.35.1",
     "billion-context": "0.1.219",
     "dsh-windows-mcp": "0.2.22",
     "dsh-whale-widget": "0.4.2",
-    "cremator-dsh": "0.2.7",
+    "dsh-context": "0.97.0",
     "dsh-blender-plugin": "3.1.0-alpha.1",
     "@nanmicoder/dsh-agent-teams": "0.1.34",
-    "dsh-ptc-python-win": "0.1.0"
+    "dsh-ci-diet": "0.44.0",
+    "dsh-approval-consult": "1.5.1",
+    "dsh-codinput": "0.7.2"
   }
 }
