@@ -45,8 +45,8 @@ Release page: [GitHub Release v3.3.2](https://github.com/yukitakasama/better-dee
 
 | Asset | Size (bytes) | SHA-256 |
 | --- | ---: | --- |
-| `better-deepseek-harness-codex-3.3.2.dspack` | to be recorded after publication | to be recorded after publication |
-| `better-deepseek-harness-codex-3.3.2-online.dspack` | to be recorded after publication | to be recorded after publication |
+| `better-deepseek-harness-codex-3.3.2.dspack` | 67,101,656 | `1cd8fec606aea09124e0848544431a78a2bfb11dc9892968f9d412cf0a1153bf` |
+| `better-deepseek-harness-codex-3.3.2-online.dspack` | 3,195 | `738080ab900e9429fd7331b1bdfa77db452d8930e5b486c8d68d8a0e41954c57` |
 
 Each `.sha256` asset is 64 lowercase hexadecimal characters with no trailing newline and matches the SHA-256 of its `.dspack`.
 

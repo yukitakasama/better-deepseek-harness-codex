@@ -15,8 +15,8 @@
 
 | 附件 | 字节数 | SHA-256 |
 | --- | ---: | --- |
-| `better-deepseek-harness-codex-3.3.2.dspack`（离线） | 待发布后记录 | 待发布后记录 |
-| `better-deepseek-harness-codex-3.3.2-online.dspack`（在线） | 待发布后记录 | 待发布后记录 |
+| `better-deepseek-harness-codex-3.3.2.dspack`（离线） | 67,101,656 | `1cd8fec606aea09124e0848544431a78a2bfb11dc9892968f9d412cf0a1153bf` |
+| `better-deepseek-harness-codex-3.3.2-online.dspack`（在线） | 3,195 | `738080ab900e9429fd7331b1bdfa77db452d8930e5b486c8d68d8a0e41954c57` |
 
 各 `.dspack.sha256` 为 64 字节小写十六进制无换行文本，与对应附件 SHA-256 一致。
 
@@ -46,8 +46,8 @@ This release rebuilds **3.3.2** from the supplied `deepseek-harness-codex-3.3.1.
 
 | Asset | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `better-deepseek-harness-codex-3.3.2.dspack` (offline) | to be recorded after publication | to be recorded after publication |
-| `better-deepseek-harness-codex-3.3.2-online.dspack` (online) | to be recorded after publication | to be recorded after publication |
+| `better-deepseek-harness-codex-3.3.2.dspack` (offline) | 67,101,656 | `1cd8fec606aea09124e0848544431a78a2bfb11dc9892968f9d412cf0a1153bf` |
+| `better-deepseek-harness-codex-3.3.2-online.dspack` (online) | 3,195 | `738080ab900e9429fd7331b1bdfa77db452d8930e5b486c8d68d8a0e41954c57` |
 
 Each `.dspack.sha256` is a 64-byte lowercase hexadecimal text file without a trailing newline and matches its archive's SHA-256.
 

@@ -8,7 +8,7 @@
 
 ## 容器条目（恰 5 个）
 
-`dspack.json`（`{"format":"dspack","version":3}`）、`manifest.json`、`package.json`、`pnpm-workspace.yaml`、`overrides/cordis.patch.yml`。后四者与 `online/` 源文件逐字节一致；不含 `vendor/`、`vendored` 或 `offline`。
+`dspack.json`（`{"format":"dspack","version":3}`）、`manifest.json`、`package.json`、`pnpm-workspace.yaml`、`overrides/cordis.patch.yml`。后四者与 `online/` 源文件内容一致；发布工作流在 Linux 检出，`overrides/cordis.patch.yml` 采用 LF，与 Git 提交内容相同（Windows 工作树可能显示 CRLF）。不含 `vendor/`、`vendored` 或 `offline`。
 
 ## 插件清单（13 个，全部来自 npm 精确版本）
 
@@ -45,7 +45,7 @@ GitHub Release：<https://github.com/yukitakasama/better-deepseekharness/release
 
 | 附件 | 字节数 | SHA-256 |
 | --- | ---: | --- |
-| `better-deepseek-harness-codex-3.3.2-online.dspack` | 待发布后记录 | 待发布后记录 |
+| `better-deepseek-harness-codex-3.3.2-online.dspack` | 3,195 | `738080ab900e9429fd7331b1bdfa77db452d8930e5b486c8d68d8a0e41954c57` |
 
 `better-deepseek-harness-codex-3.3.2-online.dspack.sha256` 为 64 字节小写十六进制、无换行，内容与包体 SHA-256 相等。
 
@@ -54,7 +54,7 @@ GitHub Release：<https://github.com/yukitakasama/better-deepseekharness/release
 This directory holds the **3.3.2 online** source for `better-deepseek-harness-codex`. The online `.dspack` ships no vendor tarballs: it records only the plugin list, exact npm versions and profile machine files, and the launcher downloads packages from the npm registry on import.
 
 - Repository: `yukitakasama/better-deepseekharness` (renamed from `better-deepseek-harness-codex`; modpack identifier unchanged). Base: DSH **0.3.0-rc.4**; manifest v5, `.dspack` v3, profile `better-deepseek-harness-codex`.
-- The archive contains exactly five entries: `dspack.json` (`{"format":"dspack","version":3}`), `manifest.json`, `package.json`, `pnpm-workspace.yaml` and `overrides/cordis.patch.yml`. The four source files match `online/` byte-for-byte; there is no `vendor/`, `vendored` or `offline` field.
+- The archive contains exactly five entries: `dspack.json` (`{"format":"dspack","version":3}`), `manifest.json`, `package.json`, `pnpm-workspace.yaml` and `overrides/cordis.patch.yml`. The four source files match `online/` in content; the Linux release runner packs `overrides/cordis.patch.yml` with LF line endings, identical to the committed blob (Windows checkouts may show CRLF). There is no `vendor/`, `vendored` or `offline` field.
 - Thirteen exact npm plugins, in order: `dshmarket` 1.88.5, `dsh-flash-presets` 0.4.2, `dsh-mobile-plugin` 0.5.207, `dsh-better-sidebar` 0.35.1, `billion-context` 0.1.219, `dsh-windows-mcp` 0.2.22, `dsh-whale-widget` 0.4.2, `dsh-context` 0.97.0, `dsh-blender-plugin` 3.1.0-alpha.1, `@nanmicoder/dsh-agent-teams` 0.1.34, `dsh-ci-diet` 0.44.0, `dsh-approval-consult` 1.5.1, `dsh-codinput` 0.7.2. `dsh-timekeeper` is excluded. There are 25 bundles in total (12 official `@deepseek-ai/*` + 13 plugins) and zero GitHub commit pins.
 - `online/package.json.dependencies` matches `manifest.dependencies`; its `dsh.profile.bundles` matches `manifest.bundles`. `pnpm-workspace.yaml` uses hoisted linking, disables auto-installed peers, and lists all 13 exact versions in `minimumReleaseAgeExclude`.
 
@@ -69,6 +69,6 @@ This directory holds the **3.3.2 online** source for `better-deepseek-harness-co
 
 | Asset | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `better-deepseek-harness-codex-3.3.2-online.dspack` | to be recorded after publication | to be recorded after publication |
+| `better-deepseek-harness-codex-3.3.2-online.dspack` | 3,195 | `738080ab900e9429fd7331b1bdfa77db452d8930e5b486c8d68d8a0e41954c57` |
 
 The `.sha256` sidecar is 64 lowercase hexadecimal bytes with no trailing newline and matches the archive.
